@@ -1,901 +1,410 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sounds Fun Audio Company | Mixing, Mastering & Bansuri</title>
-  <meta name="description" content="Professional audio services in Mumbai. Engineered to sound right, crafted to sound fun. Mixing, mastering, and session flutes by Sarang Gupta.">
-  <link rel="icon" href="Images/SoundsFun Logo V2-2.png" type="image/png">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
-  
-  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-
-  <style>
-    /* ─────────────────────────────────────
-       EXACT COLOURS FROM soundsfun.co.in
-       --bg        #FBF9F7  warm off-white
-       --blue      #1E4B6C  primary blue
-       --dark      #0F2636  dark navy
-       --light-b   #88AABF  muted blue
-       --gold      #D4AF37  accent gold
-       --white     #FFFFFF
-    ───────────────────────────────────── */
-    :root {
-      --bg:       #FBF9F7;
-      --blue:     #1E4B6C;
-      --dark:     #0F2636;
-      --light-b:  #88AABF;
-      --gold:     #D4AF37;
-      --gold-dim: #B8952A;
-      --white:    #FFFFFF;
-      --muted:    #6B7D8A;
-      --border:   rgba(30,75,108,0.13);
-      --sh-sm:    0 2px 14px rgba(15,38,54,0.08);
-      --sh-md:    0 8px 32px rgba(15,38,54,0.12);
-
-      --font-body: 'Inter', sans-serif;
-      --font-heading: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--bg);
-      color: var(--dark);
-      line-height: 1.8;
-      font-size: 18px;
-    }
-
-    h1, h2, h3, h4, .nav-brand, .btn-main, .nav-cta a {
-      font-family: var(--font-heading);
-    }
-
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--light-b); border-radius: 3px; }
-
-    /* ══════════════════════════════════════
-       NAV - PERFECTLY CENTERED
-    ══════════════════════════════════════ */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 900;
-      background: transparent;
-      transition: background 0.4s ease, box-shadow 0.4s ease;
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 5%;
-      height: 85px;
-      transition: height 0.4s ease;
-    }
-    nav.scrolled { background: rgba(251,249,247,0.98); box-shadow: 0 1px 0 var(--border), var(--sh-sm); backdrop-filter: blur(12px); }
-    nav.scrolled .nav-inner { height: 70px; }
-
-    .nav-left {
-      display: flex; align-items: center; gap: 15px; flex: 1;
-    }
-    .nav-logo img { height: 48px; display: block; transition: height 0.4s; }
-    nav.scrolled .nav-logo img { height: 38px; }
-
-    .nav-brand {
-      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.15em;
-      text-transform: uppercase; color: rgba(255,255,255,0.9);
-      text-shadow: 0 0 15px rgba(212,175,55,0.4);
-      white-space: nowrap; transition: color 0.4s, text-shadow 0.4s;
-    }
-    nav.scrolled .nav-brand { color: var(--blue); text-shadow: none; }
-
-    .nav-links { 
-      display: flex; gap: 8px; justify-content: center; flex: 2; 
-    }
-    .nav-links a {
-      color: rgba(255,255,255,0.75);
-      text-decoration: none; font-size: 0.95rem; font-weight: 600;
-      letter-spacing: 0.05em; text-transform: uppercase;
-      padding: 8px 16px; border-radius: 8px; transition: all 0.22s;
-    }
-    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
-    nav.scrolled .nav-links a { color: var(--muted); }
-    nav.scrolled .nav-links a:hover { color: var(--blue); background: rgba(30,75,108,0.07); }
-
-    .nav-cta {
-      flex: 1; display: flex; justify-content: flex-end;
-    }
-    .nav-cta a {
-      padding: 10px 24px; border-radius: 100px;
-      font-size: 0.9rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
-      text-decoration: none; transition: all 0.26s;
-      background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9);
-      border: 1px solid rgba(255,255,255,0.3);
-    }
-    .nav-cta a:hover { background: var(--gold); border-color: var(--gold); color: var(--dark); }
-    nav.scrolled .nav-cta a { background: var(--blue); color: var(--white); border-color: var(--blue); }
-    nav.scrolled .nav-cta a:hover { background: var(--dark); border-color: var(--dark); }
-
-    /* hamburger */
-    .hamburger {
-      display: none; flex-direction: column; gap: 6px;
-      cursor: pointer; padding: 8px; border: none; background: none; z-index: 1100;
-    }
-    .hamburger span {
-      display: block; width: 26px; height: 3px;
-      background: rgba(255,255,255,0.9); border-radius: 2px;
-      transition: all 0.3s cubic-bezier(0.16,1,0.3,1); transform-origin: center;
-    }
-    nav.scrolled .hamburger span { background: var(--dark); }
-    .hamburger.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); background: var(--dark); }
-    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-    .hamburger.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); background: var(--dark); }
-
-    /* mobile drawer */
-    .mobile-menu {
-      display: none; position: fixed; inset: 0;
-      background: rgba(251,249,247,0.98);
-      backdrop-filter: blur(18px); z-index: 899;
-      flex-direction: column; align-items: center; justify-content: center;
-      gap: 15px; opacity: 0; pointer-events: none; transition: opacity 0.35s;
-    }
-    .mobile-menu.open { opacity: 1; pointer-events: all; }
-    .mobile-menu a {
-      font-size: 2rem; font-weight: 700; color: var(--blue); font-family: var(--font-heading);
-      text-decoration: none; padding: 10px 40px; opacity: 0; transform: translateY(15px);
-      transition: color 0.2s, opacity 0.36s ease, transform 0.36s ease;
-    }
-    .mobile-menu.open a { opacity: 1; transform: translateY(0); }
-    .mobile-menu.open a:nth-child(1) { transition-delay: 0.05s; }
-    .mobile-menu.open a:nth-child(2) { transition-delay: 0.1s; }
-    .mobile-menu.open a:nth-child(3) { transition-delay: 0.15s; }
-    .mobile-menu.open a:nth-child(4) { transition-delay: 0.2s; }
-    .mobile-menu.open a:nth-child(5) { transition-delay: 0.25s; }
-    .mobile-menu.open a:nth-child(6) { transition-delay: 0.3s; }
-    .mobile-menu a:hover { color: var(--gold); }
-    .mob-hire {
-      margin-top: 20px !important; font-size: 1.1rem !important; font-weight: 800 !important;
-      letter-spacing: 0.1em !important; text-transform: uppercase !important;
-      padding: 15px 40px !important; border-radius: 100px !important;
-      border: 2px solid rgba(212,175,55,0.5) !important; color: var(--gold) !important;
-    }
-
-    /* ══════════════════════════════════════
-       HERO & NEW BACKGROUND GRAPHICS
-    ══════════════════════════════════════ */
-    .hero {
-      position: relative; min-height: 100vh; min-height: 100svh;
-      display: flex; align-items: center; justify-content: center;
-      text-align: center; color: var(--white); padding-top: 85px; overflow: hidden;
-    }
-    .hero-photo {
-      position: absolute; inset: 0;
-      background: linear-gradient(145deg, #0F2636 0%, #1E4B6C 100%);
-      transform: scale(1.05); animation: hZoom 20s ease-in-out infinite alternate;
-    }
-    @keyframes hZoom { from { transform: scale(1.05); } to { transform: scale(1.12); } }
-    
-    .hero-overlay {
-      position: absolute; inset: 0;
-      background: url("https://www.transparenttextures.com/patterns/stardust.png");
-      opacity: 0.15; pointer-events: none;
-    }
-
-    /* Background Abstract Graphics CSS */
-    .hero-graphic {
-      position: absolute; top: 50%; z-index: 1; pointer-events: none; opacity: 0.4;
-      animation: floatSlow 10s ease-in-out infinite;
-    }
-    .hero-graphic.left { left: -2%; width: 25vw; max-width: 400px; transform: translateY(-50%); }
-    .hero-graphic.right { right: -2%; width: 25vw; max-width: 400px; transform: translateY(-50%); animation-delay: -5s; }
-    
-    @keyframes floatSlow {
-      0% { transform: translateY(-50%) translateX(0); }
-      50% { transform: translateY(-53%) translateX(15px); }
-      100% { transform: translateY(-50%) translateX(0); }
-    }
-
-    .hero-body { position: relative; z-index: 2; max-width: 900px; padding: 0 24px; }
-    
-    .hero-eyebrow {
-      display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 10px;
-      animation: up 1s 0s cubic-bezier(0.16,1,0.3,1) both;
-    }
-    .hero-eyebrow-rule { flex: 1; max-width: 60px; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); }
-    .hero-eyebrow-rule.r { background: linear-gradient(to left, transparent, var(--gold)); }
-    .hero-eyebrow span {
-      font-size: clamp(0.75rem, 1.5vw, 0.9rem); font-weight: 800; letter-spacing: 0.3em; 
-      text-transform: uppercase; color: var(--gold); text-shadow: 0 0 20px rgba(212,175,55,0.5);
-    }
-    
-    @keyframes up { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
-    
-    .hero h1 {
-      font-size: clamp(3rem, 8vw, 5rem); font-weight: 800; line-height: 1.1; 
-      letter-spacing: -0.03em; margin-bottom: 25px; animation: up 1s 0.11s cubic-bezier(0.16,1,0.3,1) both;
-    }
-    .hero h1 em { font-style: italic; font-weight: 500; color: rgba(255,255,255,0.85); }
-    
-    .hero-tag {
-      font-size: clamp(1.1rem, 2.5vw, 1.35rem); font-weight: 300; opacity: 0.9; 
-      max-width: 650px; margin: 0 auto 45px; animation: up 1s 0.2s cubic-bezier(0.16,1,0.3,1) both;
-    }
-    .hero-btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; animation: up 1s 0.29s cubic-bezier(0.16,1,0.3,1) both; }
-    
-    .btn-a {
-      padding: 16px 35px; background: var(--white); color: var(--dark); text-decoration: none; 
-      font-size: 1.1rem; letter-spacing: 0.03em; border-radius: 40px;
-      transition: all 0.3s; box-shadow: 0 8px 20px rgba(0,0,0,0.15); cursor: pointer; border: none; font-family: var(--font-heading);
-    }
-    .btn-a:hover { background: var(--gold); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.25); color: var(--dark); }
-    
-    .btn-b {
-      padding: 16px 35px; background: transparent; color: rgba(255,255,255,0.9); text-decoration: none; 
-      font-weight: 500; border-radius: 40px; font-size: 1.1rem; border: 1px solid rgba(255,255,255,0.3); transition: all 0.26s;
-    }
-    .btn-b:hover { border-color: rgba(255,255,255,0.8); color: #fff; background: rgba(255,255,255,0.1); }
-
-    /* Button variants for Calendly */
-    .btn-gold { background: var(--gold); color: var(--dark); box-shadow: 0 8px 20px rgba(212,175,55,0.25); }
-    .btn-gold:hover { background: var(--white); }
-
-    .scroll-hint {
-      position: absolute; bottom: 35px; left: 50%; transform: translateX(-50%); z-index: 2; 
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-      color: rgba(255,255,255,0.4); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; animation: up 1s 0.7s both;
-    }
-    .s-mouse {
-      width: 20px; height: 32px; border: 2px solid rgba(255,255,255,0.3);
-      border-radius: 10px; display: flex; align-items: flex-start; justify-content: center; padding: 4px;
-    }
-    .s-mouse::after {
-      content: ''; width: 2px; height: 6px; background: rgba(255,255,255,0.6); 
-      border-radius: 1px; animation: sdot 2.2s ease-in-out infinite;
-    }
-    @keyframes sdot { 0%,100% { transform:translateY(0); opacity:.8; } 55% { transform:translateY(8px); opacity:.2; } }
-
-    /* ══════════════════════════════════════
-       TRUST BAND & LOGOS
-    ══════════════════════════════════════ */
-    .trust { background: var(--white); border-bottom: 1px solid var(--border); padding: 70px 6%; }
-    .trust-in { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 40px; }
-    .stats { display: flex; gap: 60px; flex-wrap: wrap; align-items: center; }
-    .stat-num { display: block; font-size: 3.5rem; font-family: var(--font-heading); font-weight: 800; color: var(--blue); line-height: 1; }
-    .stat-lbl { display: block; font-size: 0.9rem; font-weight: 600; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 10px; }
-
-    /* Text-Based Unskewable Fiverr badge */
-    .fvr-badge {
-      display: flex; align-items: center; gap: 15px; padding: 15px 25px; background: #1DBF73; 
-      border-radius: 12px; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 14px rgba(29,191,115,0.25);
-    }
-    .fvr-badge:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(29,191,115,0.4); }
-    .fvr-wm { color:white; font-family:'Poppins',sans-serif; font-weight:800; font-size:1.6rem; letter-spacing:-0.03em; line-height:1; }
-    .fvr-wm sup { font-size:0.55em; vertical-align:super; }
-    .fvr-txt { color:white; }
-    .fvr-txt strong { display:block; font-size:1.05rem; font-weight:700; line-height:1.2; font-family: var(--font-heading); }
-    .fvr-stars { color:#FFD700; font-size:0.8rem; display:block; margin-top:3px; letter-spacing: 2px; }
-    .fvr-txt small { font-size:0.75rem; font-weight:500; opacity:0.9; text-transform:uppercase; letter-spacing: 0.05em; }
-
-    /* Custom Unskewable Sponsor Logos */
-    .clients { display: flex; gap: 45px; flex-wrap: wrap; align-items: center; justify-content: center; }
-    
-    .c-logo {
-      color: var(--muted); opacity: 0.6; text-decoration: none; transition: all 0.3s ease;
-      display: flex; align-items: center; filter: grayscale(100%);
-    }
-    .c-logo:hover {
-      color: var(--dark); opacity: 1; filter: grayscale(0%); transform: translateY(-2px);
-    }
-    
-    .kuro-wm {
-      font-family: 'Inter', sans-serif; font-weight: 900; font-style: italic; font-size: 1.4rem; letter-spacing: 0.05em; gap: 10px;
-    }
-    .kuro-icon { width: 28px; height: 28px; fill: currentColor; }
-    
-    .windhaven-wm {
-      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.15em; text-transform: uppercase; gap: 8px;
-    }
-    .windhaven-icon { width: 24px; height: 24px; }
-
-    /* ══════════════════════════════════════
-       ABOUT SUMMARY
-    ══════════════════════════════════════ */
-    .about { background: var(--bg); border-bottom: 1px solid var(--border); padding: 110px 6%; }
-    .about-in { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-    .eyebrow { display: block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 15px; }
-    .about-text h3 { font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; line-height: 1.2; color: var(--dark); margin-bottom: 20px; }
-    .about-text p { color: #444; font-size: 1.1rem; margin-bottom: 20px; font-weight: 400; }
-
-    .svcs { display:flex; flex-direction:column; gap:12px; }
-    .svc {
-      display:flex; align-items:center; gap:18px; padding:18px 25px; background:var(--white);
-      border:1px solid var(--border); border-radius:15px; transition:all 0.3s;
-    }
-    .svc:hover { border-color:var(--light-b); transform:translateX(5px); box-shadow:var(--sh-md); }
-    .svc-ic { font-size:1.5rem; width:35px; text-align:center; }
-    .svc-tx strong { display:block; font-size:1.1rem; font-weight:700; color:var(--dark); font-family: var(--font-heading); }
-    .svc-tx span { font-size:0.95rem; color:var(--muted); }
-
-    /* ══════════════════════════════════════
-       SECTIONS & CAROUSEL
-    ══════════════════════════════════════ */
-    .sec-dark { background: var(--dark); padding: 110px 6%; }
-    .sec-dark-in { max-width: 1300px; margin: auto; }
-    .sec-light { padding: 110px 6%; max-width: 1300px; margin: auto; }
-
-    .s-label { display:block; font-size:0.8rem; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:15px; text-align:center; }
-    h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; text-align: center; line-height: 1.2; margin-bottom: 60px; }
-    h2.wh { color: var(--white); }
-    h2.dk { color: var(--dark); }
-    h2::after { content:''; display:block; width:50px; height:4px; background:var(--gold); margin:20px auto 0; border-radius:2px; }
-
-    .car { position:relative; max-width:1000px; margin:0 auto; }
-    .car-vp { overflow:hidden; border-radius:20px; }
-    .car-track { display:flex; transition:transform 0.6s cubic-bezier(0.23,1,0.32,1); will-change:transform; }
-    .car-slide { flex:0 0 100%; padding:0 5px; }
-
-    .card-dk { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 30px; transition: border-color 0.3s; }
-    .card-dk:hover { border-color: rgba(212,175,55,0.4); }
-
-    .card-lt { background: var(--white); border: 1px solid var(--border); border-radius: 15px; padding: 30px; box-shadow: var(--sh-md); transition: all 0.3s; }
-    .card-lt:hover { border-color: var(--blue); box-shadow: 0 15px 40px rgba(15,38,54,0.15); }
-
-    .c-lbl { display:block; font-size:1.1rem; font-weight:700; font-family: var(--font-heading); color:var(--gold); margin-bottom:15px; text-align:center; }
-    .card-lt .c-lbl { color: var(--blue); }
-
-    /* ─────────────────────────────────────
-       EMBED FIXES
-    ───────────────────────────────────── */
-    /* Mixes & Masters Base Sizing (Uniform 180px height for all audio widgets) */
-    iframe { width: 100%; border: none; border-radius: 10px; display: block; height: 180px; }
-    
-    /* Perfect 16:9 Aspect Ratio for YouTube Videos ONLY (Overrides the 180px height) */
-    .video-embed { aspect-ratio: 16 / 9; height: auto !important; }
-
-    .arr {
-      position:absolute; top:50%; transform:translateY(-50%); width:50px; height:50px; border-radius:50%; border:none; 
-      cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1.2rem; transition:all 0.3s; z-index:5;
-    }
-    .arr-gold { background:var(--gold); color:var(--dark); }
-    .arr-gold:hover { background:var(--white); transform:translateY(-50%) scale(1.1); box-shadow: var(--sh-md); }
-    .arr-blue { background:var(--blue); color:var(--white); }
-    .arr-blue:hover { background:var(--dark); transform:translateY(-50%) scale(1.1); box-shadow: var(--sh-md); }
-    .arr.prev { left:-70px; }
-    .arr.next { right:-70px; }
-
-    .dots { display:flex; justify-content:center; gap:10px; margin-top:30px; }
-    .dot { width:8px; height:8px; border-radius:4px; border:none; cursor:pointer; padding:0; background:rgba(255,255,255,0.2); transition:all 0.3s; }
-    .dot.on { background:var(--gold); width:30px; }
-    .dots.lt .dot { background:rgba(30,75,108,0.15); }
-    .dots.lt .dot.on { background:var(--blue); }
-
-    /* ══════════════════════════════════════
-       TESTIMONIALS
-    ══════════════════════════════════════ */
-    .testi-text { font-style: italic; font-size: 1.3rem; color: rgba(255,255,255,0.9); margin-bottom: 25px; line-height: 1.7; padding: 10px 20px; }
-
-    /* ══════════════════════════════════════
-       CONTACT & FOOTER
-    ══════════════════════════════════════ */
-    .contact { padding: 110px 6%; background: var(--white); }
-    .contact-in { max-width: 700px; margin: auto; text-align: center; }
-
-    /* Booking Card Styles */
-    .booking-card {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 15px; 
-      padding: 35px; margin-bottom: 50px; display: flex; align-items: center; 
-      justify-content: space-between; flex-wrap: wrap; gap: 20px; text-align: left;
-      box-shadow: var(--sh-sm); transition: all 0.3s;
-    }
-    .booking-card:hover { box-shadow: var(--sh-md); border-color: var(--light-b); }
-    .booking-text h3 { color: var(--dark); margin-bottom: 5px; font-size: 1.4rem; }
-    .booking-text p { color: var(--muted); font-size: 1rem; margin: 0; line-height: 1.5; }
-
-    .email-link {
-      display:inline-flex; align-items:center; gap:10px; color:var(--blue); font-weight:700; font-size:1.15rem;
-      text-decoration:none; margin-bottom:45px; padding:12px 30px; border:2px solid var(--border);
-      border-radius:100px; transition:all 0.3s; background:var(--bg);
-    }
-    .email-link:hover { background:var(--blue); color:var(--white); border-color:var(--blue); transform: translateY(-3px); }
-
-    .cform { display:flex; flex-direction:column; gap:15px; }
-    .frow  { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
-    .cform input, .cform textarea {
-      width:100%; padding:18px 22px; border:1px solid var(--border); border-radius:12px;
-      font-size:1.05rem; font-family:inherit; background:var(--bg); color:var(--dark); outline:none; transition:all 0.3s;
-    }
-    .cform input:focus, .cform textarea:focus { border-color:var(--light-b); box-shadow:0 0 0 4px rgba(136,170,191,0.15); background:var(--white); }
-    .cform textarea { resize:vertical; min-height:150px; }
-    .cform-btn {
-      padding:20px; background:var(--dark); color:var(--white); border:none; border-radius:12px; font-weight:700; font-size:1.1rem;
-      letter-spacing:0.05em; cursor:pointer; font-family:inherit; transition:all 0.3s;
-    }
-    .cform-btn:hover { background:var(--blue); transform:translateY(-3px); box-shadow:var(--sh-md); }
-    
-    .socials { display:flex; justify-content:center; align-items:center; gap:20px; margin-top:50px; flex-wrap: wrap; }
-    .soc {
-      width:55px; height:55px; border-radius:50%; border:1px solid var(--border); background:var(--bg);
-      display:flex; align-items:center; justify-content:center; color:var(--blue); text-decoration:none; transition:all 0.3s;
-    }
-    .soc:hover { color:white; border-color:transparent; transform:translateY(-5px); box-shadow:var(--sh-md); }
-    .soc.ig:hover { background:#E1306C; }
-    .soc.yt:hover { background:#FF0000; }
-    .soc.li:hover { background:#0077b5; }
-    
-    .soc.fv { width:auto; border-radius:12px; padding:0 20px; font-family:'Poppins',sans-serif; font-weight:800; font-size:1.1rem; letter-spacing:-0.03em; }
-    .soc.fv:hover { background:#1DBF73; }
-    .fv-dot { color:#1DBF73; font-size:1.15em; line-height:0; vertical-align:-0.05em; transition:color 0.3s; }
-    .soc.fv:hover .fv-dot { color:white; }
-
-    footer { 
-      background:var(--dark); color:rgba(255,255,255,0.4); text-align:center; padding:50px 20px; font-size:0.95rem; letter-spacing:0.05em;
-      display: flex; flex-direction: column; align-items: center; gap: 15px; 
-    }
-    footer p { margin: 0; }
-    footer a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s; }
-    footer a:hover { color: var(--gold); }
-
-    .msme-badge {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      margin-top: 10px; padding: 10px 22px; border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 100px; background: rgba(255,255,255,0.03); transition: all 0.3s;
-    }
-    .msme-badge:hover { border-color: rgba(212,175,55,0.3); background: rgba(255,255,255,0.06); }
-    .msme-badge svg { color: var(--gold); }
-    .msme-badge span { font-size: 0.85rem; letter-spacing: 0.05em; color: rgba(255,255,255,0.6); }
-    .msme-badge strong { color: rgba(255,255,255,0.9); font-weight: 600; font-family: var(--font-heading); }
-
-    /* ══════════════════════════════════════
-       REVEALS & RESPONSIVE
-    ══════════════════════════════════════ */
-    .rv { opacity:0; transform:translateY(20px); transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1); }
-    .rv.in { opacity:1; transform:translateY(0); }
-    .d1 { transition-delay:0.1s; } .d2 { transition-delay:0.2s; } .d3 { transition-delay:0.3s; }
-
-    @media (max-width: 1150px) {
-      .nav-brand { display: none; }
-    }
-    @media (max-width: 1060px) {
-      .arr.prev { left:2px; } .arr.next { right:2px; }
-      .about-in { grid-template-columns:1fr; gap:50px; }
-      .about-text .eyebrow, .about-text h3, .about-text p { text-align:center; }
-    }
-    @media (max-width: 768px) {
-      .nav-links, .nav-cta { display:none; }
-      .hamburger { display:flex; }
-      .mobile-menu { display:flex; }
-
-      .hero { padding-top: 62px; } 
-      .hero-graphic { opacity: 0.15; width: 45vw; }
-      .hero h1 { font-size: clamp(2.4rem, 9vw, 3.2rem); }
-      .hero-tag { font-size:1.1rem; }
-      .btn-a, .btn-b { padding:14px 28px; font-size:1rem; width: 100%; text-align: center; }
-      .scroll-hint { display:none; }
-
-      .booking-card { flex-direction: column; text-align: center; }
-      .booking-text { text-align: center; }
-
-      .trust, .about, .sec-dark, .sec-light, .contact { padding:70px 5%; }
-      .trust-in { flex-direction:column; align-items:center; text-align:center; gap:40px; }
-      .stats { justify-content:center; gap:40px; }
-      .clients { flex-direction: column; gap: 30px; }
-      
-      .frow { grid-template-columns:1fr; }
-      .arr { width:40px; height:40px; font-size:1rem; }
-      .arr.prev { left:4px; } .arr.next { right:4px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sounds Fun Audio Company | Mixing, Mastering, Ad Sound &amp; Bansuri</title>
+<meta name="description" content="Professional audio services in Mumbai. Engineered to sound right, crafted to sound fun. Song mixing and mastering, sound design for advertisements, and bansuri sessions by Sarang Gupta.">
+<link rel="icon" href="Images/SoundsFun Logo V2-2.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Josefin+Sans:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+<style>
+:root{--cream:#fcf5e8;--sand:#f3e8d3;--navy:#0d2b45;--deep:#081f34;--blue:#1d5f90;--mist:#cfe2ea;--foam:#8fbad0;--line:#0d2b4526;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .25 0 0 0 0 .38 0 0 0 .55 -.17'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.19'/%3E%3C/svg%3E");--ripple:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120' viewBox='0 0 320 120'%3E%3Cg fill='none' stroke='%231d5f90' stroke-width='1.3' opacity='.16'%3E%3Cpath d='M0 -20 Q80 -46 160 -20 T320 -20'/%3E%3Cpath d='M0 0 Q80 -26 160 0 T320 0'/%3E%3Cpath d='M0 20 Q80 -6 160 20 T320 20'/%3E%3Cpath d='M0 40 Q80 14 160 40 T320 40'/%3E%3Cpath d='M0 60 Q80 34 160 60 T320 60'/%3E%3Cpath d='M0 80 Q80 54 160 80 T320 80'/%3E%3Cpath d='M0 100 Q80 74 160 100 T320 100'/%3E%3Cpath d='M0 120 Q80 94 160 120 T320 120'/%3E%3Cpath d='M0 140 Q80 114 160 140 T320 140'/%3E%3C/g%3E%3C/svg%3E");--ripple-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='120' viewBox='0 0 320 120'%3E%3Cg fill='none' stroke='%238fbad0' stroke-width='1.3' opacity='.085'%3E%3Cpath d='M0 -20 Q80 -46 160 -20 T320 -20'/%3E%3Cpath d='M0 0 Q80 -26 160 0 T320 0'/%3E%3Cpath d='M0 20 Q80 -6 160 20 T320 20'/%3E%3Cpath d='M0 40 Q80 14 160 40 T320 40'/%3E%3Cpath d='M0 60 Q80 34 160 60 T320 60'/%3E%3Cpath d='M0 80 Q80 54 160 80 T320 80'/%3E%3Cpath d='M0 100 Q80 74 160 100 T320 100'/%3E%3Cpath d='M0 120 Q80 94 160 120 T320 120'/%3E%3Cpath d='M0 140 Q80 114 160 140 T320 140'/%3E%3C/g%3E%3C/svg%3E");--btn:linear-gradient(180deg,#2b74a9,#174f7b);--lift:0 14px 34px #0d2b4526,0 3px 8px #0d2b451a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:light;background:var(--cream);color:var(--navy);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:"Josefin Sans","Hanken Grotesk",sans-serif;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.35rem,5.1vw,4.1rem);line-height:1.04}
+h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08}
+h3{font-size:1.4rem;line-height:1.2}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--foam);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.band{padding-block:clamp(72px,10vw,128px)}.band.edge{padding-top:clamp(92px,12.5vw,168px)}
+.lead{font-size:1.16rem;max-width:58ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:999px;border:2px solid transparent;background:var(--btn) border-box;box-shadow:0 6px 16px #1d5f9040,inset 0 1px 0 #ffffff40;color:var(--cream);font:600 1rem/1.2 "Hanken Grotesk",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:linear-gradient(180deg,#1d5f90,#0d2b45) border-box}
+.btn.line{background:#fcf5e8b0;border-color:var(--blue);box-shadow:none;color:var(--blue)}.btn.line:hover{background:var(--blue);color:var(--cream)}
+.dark{background:var(--navy);color:var(--cream)}
+.edge{position:relative}.edge::before{content:"";position:absolute;inset:-1px 0 auto;height:clamp(34px,6vw,84px);background:var(--edge) 0 0/100% 100% no-repeat;pointer-events:none}
+.dark .btn{background:linear-gradient(180deg,#fffaf0,#ecdfc6) border-box;box-shadow:0 8px 20px #081f3466;color:var(--navy)}.dark .btn:hover{background:linear-gradient(180deg,#e6f1f5,#b9d5e1) border-box}
+.dark .btn.line{background:transparent;color:var(--cream)}.dark .btn.line:hover{background:var(--cream);color:var(--navy)}
+.note{font-size:.88rem;opacity:.8}
+.embed{position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(150deg,#e6f1f5,#bcd7e3);color:var(--navy);box-shadow:var(--lift)}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.v169{aspect-ratio:16/9}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-<div class="mobile-menu" id="mobileMenu">
-  <a href="about.html"        onclick="closeMob()">About</a>
-  <a href="#mixing-portfolio" onclick="closeMob()">Mixes</a>
-  <a href="#instrumental"     onclick="closeMob()">Bansuri</a>
-  <a href="#testimonials"     onclick="closeMob()">Reviews</a>
-  <a href="#contact"          onclick="closeMob()">Contact</a>
-  <a href="#contact" class="mob-hire" onclick="closeMob()">Hire Me</a>
-</div>
+<style>
+.top{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,#fffaf0,#faf1e1);border-bottom:1px solid var(--line);box-shadow:0 4px 18px #0d2b4512}
+.top .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;font:600 1.16rem/1.05 "Josefin Sans",sans-serif;text-decoration:none}
+.brand img{width:48px;height:48px;flex:none}.brand span{padding-top:4px}
+.top nav{display:flex;gap:26px}
+.top nav a{text-decoration:none;font-weight:500;font-size:.98rem;padding-block:11px;white-space:nowrap}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px;color:var(--blue)}
+.top .btn{min-height:44px;padding:8px 20px;white-space:nowrap}
+.menu{display:none;min-height:44px;padding:0 14px;border:2px solid var(--navy);border-radius:999px;background:none;color:var(--navy);font:600 .95rem "Hanken Grotesk",sans-serif;cursor:pointer}
+@media(max-width:1080px){
+.top .wrap{gap:10px}.menu{display:block}
+.top nav{display:none;position:absolute;inset:72px 0 auto;background:var(--cream);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 20px 18px}
+.top nav.open{display:flex}.top nav a{font-size:1.12rem;padding-block:12px}}
+@media(max-width:460px){.brand img{width:42px;height:42px}.brand{font-size:1rem}.top .btn{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><img src="Images/logo.webp" alt="" width="48" height="48"><span>Sounds Fun<br>Audio Company</span></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#mixing">Mixing &amp; Mastering</a><a href="#ads">Ad Mixing</a><a href="#flute">Flute Sessions</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn" href="#book">Book a call</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
 
-<nav id="sitenav">
-  <div class="nav-inner">
-    <div class="nav-left">
-      <a href="#" class="nav-logo"><img src="Images/SoundsFun Logo V2-2.png" alt="Sounds Fun Audio Company"></a>
-      <span class="nav-brand">Sounds Fun Audio Co.</span>
-    </div>
-    <div class="nav-links">
-      <a href="about.html">About</a>
-      <a href="#mixing-portfolio">Mixes</a>
-      <a href="#instrumental">Bansuri</a>
-      <a href="#testimonials">Reviews</a>
-    </div>
-    <div class="nav-cta"><a href="#contact">Hire Me</a></div>
-    <button class="hamburger" id="burger" aria-label="Menu" onclick="toggleMob()">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
+<main id="top">
+<style>
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ripple);-webkit-mask:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);mask:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000)}
+.hero{background:var(--grain),linear-gradient(178deg,#fcf5e8 30%,#e4edec 72%,#c4dce6);position:relative;overflow:hidden;min-height:min(900px,calc(100svh - 72px));display:flex;flex-direction:column}
+.hero .wrap{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-block:clamp(26px,4vh,48px) clamp(22px,3.4vh,40px)}
+.hero .sun{width:clamp(148px,24vh,240px);height:auto;border-radius:50%;filter:drop-shadow(0 14px 28px #0d2b4533)}
+.hero h1{margin-top:clamp(20px,3vh,32px);max-width:1020px;font-size:clamp(2.15rem,4.4vw,3.6rem)}
+.hero .lead{max-width:66ch;margin-top:14px;text-wrap:balance}
+.tag{margin-top:14px;font:600 clamp(1.25rem,2.1vw,1.65rem)/1.25 "Josefin Sans",sans-serif;color:var(--blue);text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.hero .acts{justify-content:center;margin-top:24px}
+#sea{flex:none;position:relative;width:100%;height:clamp(104px,17vh,160px);display:block}
+@media(max-width:860px){.hero::before{opacity:.4}.hero .sun{width:clamp(140px,20vh,220px)}.tracks{margin-top:0!important}}
+@media(max-width:460px){.hero .acts{align-self:stretch;flex-direction:column}}
+</style>
 <section class="hero">
-  <div class="hero-photo"></div>
-  <div class="hero-overlay"></div>
-
-  <svg class="hero-graphic left" viewBox="0 0 200 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M-50 100 Q 150 250 -50 400" stroke="url(#gold-grad)" stroke-width="1.5" />
-    <path d="M-50 150 Q 250 300 -50 450" stroke="url(#gold-grad)" stroke-width="2.5" />
-    <path d="M-50 200 Q 180 350 -50 500" stroke="url(#gold-grad)" stroke-width="1.5" />
-    <defs>
-      <linearGradient id="gold-grad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.8"/>
-        <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-  </svg>
-
-  <svg class="hero-graphic right" viewBox="0 0 200 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect x="160" y="150" width="4" height="300" rx="2" fill="url(#blue-grad)" />
-    <rect x="140" y="220" width="4" height="160" rx="2" fill="url(#blue-grad)" />
-    <rect x="180" y="100" width="4" height="400" rx="2" fill="url(#blue-grad)" />
-    <rect x="120" y="270" width="4" height="60" rx="2" fill="url(#blue-grad)" />
-    <defs>
-      <linearGradient id="blue-grad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#88AABF" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#88AABF" stop-opacity="0.7"/>
-        <stop offset="100%" stop-color="#88AABF" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-  </svg>
-
-  <div class="hero-body">
-    <div class="hero-eyebrow">
-      <span class="hero-eyebrow-rule"></span>
-      <span>Sounds Fun Audio Company</span>
-      <span class="hero-eyebrow-rule r"></span>
-    </div>
-    <h1>Engineered to sound right.<br><em>Crafted to sound fun.</em></h1>
-    <p class="hero-tag">Relentless precision in mixing, mastering, and session Indian woodwinds — from Mumbai to the world.</p>
-    <div class="hero-btns">
-      <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/sfunauco/30min'});return false;" class="btn-a btn-gold">Book a 30-Min Call</a>
-      <a href="#mixing-portfolio" class="btn-b">Hear the Work</a>
-      <a href="#contact" class="btn-a" style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.3); box-shadow: none;">Send a Message</a>
-    </div>
+  <div class="wrap">
+    <img class="sun" src="Images/logo.webp" alt="Sounds Fun Audio Company logo: a breaking wave inside a circle" width="420" height="420">
+    <h1>We mix songs, shape sound for ads and play the bansuri.</h1>
+    <p class="tag">Engineered to sound right. Crafted to sound fun.</p>
+    <p class="lead">Sounds Fun Audio Company is a Mumbai studio working with artists, agencies and composers around the world, led by mixing engineer and classical flutist Sarang Gupta.</p>
+    <div class="acts"><a class="btn" href="#contact">Start a project</a><a class="btn line" href="#book">Book a consultation</a></div>
   </div>
-  <div class="scroll-hint"><div class="s-mouse"></div>Scroll</div>
+  <canvas id="sea" aria-hidden="true"></canvas>
 </section>
 
-<div class="trust">
-  <div class="trust-in">
-    <div class="stats">
-      <div class="rv">
-        <span class="stat-num">40+</span>
-        <span class="stat-lbl">Projects Delivered</span>
-      </div>
-      <div class="rv d1">
-        <span class="stat-num">5.0</span>
-        <span class="stat-lbl">Global Client Rating</span>
-      </div>
-      <div class="rv d2">
-        <a href="https://www.fiverr.com/sarangmusic" target="_blank" rel="noopener" class="fvr-badge">
-          <div class="fvr-wm">fiverr<sup>.</sup></div>
-          <div class="fvr-txt">
-            <strong>40+ Five-Star Orders</strong>
-            <span class="fvr-stars">★★★★★</span>
-            <small>Verified Seller</small>
-          </div>
-        </a>
-      </div>
-    </div>
-    
-    <div class="clients rv d3">
-      <a href="#" class="c-logo kuro-wm" title="Kuro Games">
-        <svg class="kuro-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0H24V24H0V0ZM6 6V18H10V13.5L14 18H19L13.5 12L19 6H14L10 10.5V6H6Z"/>
-        </svg>
-        KURO GAMES
-      </a>
-      
-      <a href="#" class="c-logo windhaven-wm" title="Windhaven Bay Studios">
-        <svg class="windhaven-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 12h4l3-9 5 18 3-9h5"/>
-        </svg>
-        WINDHAVEN Bay
-      </a>
-    </div>
+<style>
+.mix{background:var(--ripple-d),radial-gradient(90% 46% at 88% 30%,#1d5f9080,transparent),linear-gradient(180deg,#0d2b45,#103a5b 60%,#123c5e)}
+.mix{padding-top:clamp(48px,7vw,88px)}
+.mix h2{font-size:clamp(2.4rem,5.8vw,4.5rem);max-width:13ch}
+.mixtop{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,72px);align-items:end}
+.mixtop .lead{margin:0}
+.get{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,52px);margin-top:clamp(44px,6vw,72px)}
+.get p{margin-top:8px;color:var(--mist)}
+.work{display:grid;grid-template:"a c" auto "b c" 1fr/minmax(0,660px) minmax(0,1fr);gap:28px clamp(32px,5vw,72px);margin-top:clamp(56px,7vw,88px)}
+.work>:nth-child(1){grid-area:a}.work>:nth-child(2){grid-area:c}.work>:nth-child(3){grid-area:b}
+.tracks{margin-top:28px}
+.tracks button{width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1.9fr) minmax(0,1fr);gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff2b;text-decoration:none}
+.tracks button:hover b{text-decoration:underline}
+.tracks b{display:block;font:600 1.24rem/1.2 "Josefin Sans",sans-serif}
+.tracks small{font-size:.92rem;color:var(--foam)}
+.play{width:44px;height:44px;border-radius:50%;background:linear-gradient(160deg,#fffaf0,#e9dcc2);box-shadow:0 3px 10px #081f3440;display:grid;place-items:center}
+.play::before{content:"";margin-left:3px;border-left:13px solid var(--navy);border-block:8px solid transparent}
+.shelf [hidden]{display:none}
+.wf{display:flex;align-items:center;gap:2px;height:38px}.wf i{flex:1;background:var(--foam);border-radius:2px}
+.tracks button:hover .wf i,.tracks [aria-pressed=true] .wf i{background:var(--cream)}
+.tracks [aria-pressed=true] .play{background:linear-gradient(160deg,#cfe2ea,#7fb0c9)}
+#credit-line{margin-top:12px;font-weight:600;color:var(--mist)}#credit-line b{color:var(--cream)}
+#player{max-width:660px;height:175px;margin-top:18px}
+.mix .note{margin-top:14px}
+.fb{position:relative;display:flex;flex-direction:column;border-radius:16px;border:1px solid transparent;background:var(--grain) padding-box,linear-gradient(150deg,#f2f8fa,#c3dbe6) padding-box,linear-gradient(150deg,#fff,#8fbad0) border-box;color:var(--navy);box-shadow:0 16px 38px #081f3440;padding:clamp(20px,2.4vw,30px)}
+.fbtop{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.fbtop .arrows button{width:44px;height:44px}
+.fbrow{display:flex;gap:clamp(20px,3vw,40px);flex:1;margin-top:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.fbrow::-webkit-scrollbar{display:none}
+.fbrow blockquote{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.fbrow p{font-size:1.08rem;line-height:1.55;text-wrap:pretty}
+.fbrow footer{line-height:1.35}.fbrow footer b{display:block}.fbrow footer small{font-size:.92rem;color:#2c5573}
+.fbdots{display:flex;gap:7px;margin-top:18px}.fbdots i{width:22px;height:4px;border-radius:4px;background:#1d5f9040;transition:background .2s}.fbdots i.on{background:var(--blue)}
+.how{margin-top:clamp(56px,7vw,88px)}
+.how ol{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:22px;counter-reset:s}
+.how li{border-top:3px solid var(--foam);padding-top:16px;counter-increment:s;color:var(--mist)}
+.how b{display:block;color:var(--cream);font-size:1.08rem}.how b::before{content:counter(s) ". "}
+@media(max-width:860px){.mixtop{grid-template-columns:minmax(0,1fr)}.work{grid-template:"a" "c" "b"/minmax(0,1fr)}.get{grid-template-columns:minmax(0,1fr)}.how ol{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tracks button{grid-template-columns:44px minmax(0,1fr) 62px;gap:12px}.how ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark mix" id="mixing"><div class="wrap">
+  <div class="mixtop"><h2>Song mixing and mastering</h2>
+  <p class="lead">For artists, producers and independent releases. You send the multitracks. You get back a record that holds its feeling on headphones, in the car and on a big system.</p></div>
+  <div class="get">
+    <div><h3>Stereo mixing</h3><p>Full mix from your multitracks or stems, with vocals, balance, space and movement worked through in detail. Revisions included.</p></div>
+    <div><h3>Immersive mixing</h3><p>Dolby Atmos and surround mixes for releases that need more room, built alongside the stereo version so both feel like the same song.</p></div>
+    <div><h3>Mastering</h3><p>Masters ready for streaming and physical release. Send a finished mix, or have the song mixed and mastered together.</p></div>
   </div>
-</div>
-
-<div class="about">
-  <div class="about-in">
-    <div class="about-text rv">
-      <span class="eyebrow">The Studio</span>
-      <h3>Where Indian tradition meets global sound.</h3>
-      <p>Based in Mumbai, Sounds Fun Audio Company is the creative home of Sarang Gupta — audio engineer, bansuri player, and session musician working with artists and studios across the globe.</p>
-      <p>Whether you need your mix polished to perfection or want the ancient voice of the bansuri woven into your track, this is where it happens.</p>
-    </div>
-    <div class="svcs rv d1">
-      <div class="svc"><span class="svc-ic">🎛</span><div class="svc-tx"><strong>Mixing</strong><span>Full stem mix with revisions</span></div></div>
-      <div class="svc"><span class="svc-ic">💿</span><div class="svc-tx"><strong>Mastering</strong><span>Streaming &amp; physical-ready masters</span></div></div>
-      <div class="svc"><span class="svc-ic">🎵</span><div class="svc-tx"><strong>Bansuri Sessions</strong><span>Remote recording, any genre</span></div></div>
-    </div>
+  <div class="work">
+    <div><h3>Featured tracks</h3><div class="embed" id="player"></div><p id="credit-line" aria-live="polite"></p></div>
+    <div><div class="tracks" id="tracks"></div><p class="note">Choose a track to load it in the player. Waveforms are illustrative.</p></div>
+    <div class="fb" id="fb-mix" role="region" aria-label="Client feedback on mixing and mastering"></div>
   </div>
-</div>
+  <div class="how"><h3>How a mix runs</h3><ol>
+    <li><b>Send</b>Your multitracks, a rough mix and any references.</li>
+    <li><b>Mix</b>We agree the direction, then you get a first mix to live with.</li>
+    <li><b>Revise</b>Your notes go in until the song feels right.</li>
+    <li><b>Deliver</b>Final mix and master, with alternate versions or stems if you need them.</li>
+  </ol><div class="acts"><a class="btn" href="#contact" data-pick="Song mixing and mastering">Start a mix</a></div></div>
+</div></section>
 
-<div class="sec-dark" id="mixing-portfolio">
-  <div class="sec-dark-in">
-    <span class="s-label rv">Portfolio</span>
-    <h2 class="wh rv">Mixed &amp; Mastered Credits</h2>
-    <div class="car rv">
-      <div class="car-vp">
-        <div class="car-track" id="mix-track">
-          
-          <!-- Exact "Tu Hai" embed code provided by you with specific track ID parameter appended -->
-          <div class="car-slide">
-            <div class="card-dk">
-              <span class="c-lbl">Mix &amp; Master — "Tu Hai"</span>
-              <iframe allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" data-src="https://embed.music.apple.com/in/album/tu-hai/1895406867?i=6763628268" loading="lazy"></iframe>
-            </div>
-          </div>
-          
-          <div class="car-slide">
-            <div class="card-dk">
-              <span class="c-lbl">Mix &amp; Master — "Guldaste"</span>
-              <iframe allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" data-src="https://embed.music.apple.com/in/album/guldaste-feat-vaishnavi-khutail-nimai-chaitanya/1876467065?i=1876467067" loading="lazy"></iframe>
-            </div>
-          </div>
-
-          <div class="car-slide">
-            <div class="card-dk">
-              <span class="c-lbl">Mastering — "Daavanal"</span>
-              <iframe allow="autoplay *; encrypted-media *;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" data-src="https://embed.music.apple.com/in/album/daavaanal-feat-rohan-prasanna-mrunmay-chhavan/1767821278?i=1767821282" loading="lazy"></iframe>
-            </div>
-          </div>
-
-          <!-- Soundcloud embeds back to their original 180px height automatically -->
-          <div class="car-slide"><div class="card-dk"><span class="c-lbl">Mix &amp; Master — "Hurricane"</span><iframe scrolling="no" data-src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1967292587&color=%231e4b6c" loading="lazy"></iframe></div></div>
-          <div class="car-slide"><div class="card-dk"><span class="c-lbl">Mix &amp; Master — "Seeds of Your Sorrow"</span><iframe scrolling="no" data-src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1909235024&color=%231e4b6c" loading="lazy"></iframe></div></div>
-          <div class="car-slide"><div class="card-dk"><span class="c-lbl">Yeshu Naam Mein — Mix</span><iframe scrolling="no" data-src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2106913314&color=%23d4af37" loading="lazy"></iframe></div></div>
-          <div class="car-slide"><div class="card-dk"><span class="c-lbl">Make You Dance — Demo</span><iframe scrolling="no" data-src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1911296819&color=%23d4af37" loading="lazy"></iframe></div></div>
-        </div>
-      </div>
-      <button class="arr arr-gold prev" data-t="mix-track">&#10094;</button>
-      <button class="arr arr-gold next" data-t="mix-track">&#10095;</button>
-      <div class="dots" id="mix-dots"></div>
-    </div>
+<style>
+#ads{--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cg fill='%23123c5e'%3E%3Cpath opacity='.3' d='M0 0H1440V52C1260 96 1080 88 860 58S420 30 240 62 60 84 0 70Z'/%3E%3Cpath opacity='.5' d='M0 0H1440V36C1240 78 1040 70 840 44S400 18 220 46 50 62 0 50Z'/%3E%3Cpath d='M0 0H1440V18C1230 58 1030 50 820 28S390 4 210 28 50 42 0 30Z'/%3E%3C/g%3E%3C/svg%3E");background:var(--grain),linear-gradient(180deg,#fcf5e8 30%,#dfeaec)}
+.window{margin-top:clamp(28px,4vw,44px);border:2px solid transparent;background:var(--grain) padding-box,linear-gradient(160deg,#fffaf0,#f3e8d3 55%,#d9e6e8) padding-box,linear-gradient(135deg,#8fbad0,#f3e8d3 45%,#1d5f90) border-box;box-shadow:0 26px 60px #0d2b4524;border-radius:20px;padding:clamp(16px,2.6vw,34px)}
+.stage{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(22px,3vw,40px);align-items:center}
+#screen{box-shadow:0 18px 44px #1d5f9040}
+.info h3{font-size:clamp(1.6rem,2.6vw,2.15rem);line-height:1.12}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tags span{background:var(--mist);border-radius:999px;padding:5px 13px;font-size:.9rem;font-weight:600;line-height:1.3}
+.info p{margin-top:16px}
+.info .tech{padding-top:14px;border-top:1px solid var(--line);font-size:.95rem}
+.shelfhead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:clamp(24px,3vw,36px)}
+.shelfhead .arrows button{width:44px;height:44px}
+.shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 4px 16px;margin-inline:-4px;scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
+.shelf button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;flex:0 0 min(236px,64vw);scroll-snap-align:start;text-align:left;border:2px solid transparent;border-radius:14px;background:linear-gradient(180deg,#fffaf0,#f6ecd9) padding-box,linear-gradient(150deg,#cfe2ea,#e9dcc2 50%,#8fbad0) border-box;box-shadow:0 6px 16px #0d2b4517;color:inherit;font:inherit;padding:8px 8px 14px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.shelf button:hover{border-color:var(--foam)}
+.shelf [aria-pressed=true]{border-color:var(--blue);transform:translateY(-6px);box-shadow:0 10px 22px #1d5f9038}
+.th{position:relative;display:grid;place-content:center;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:linear-gradient(150deg,#3a82b0,#143f62);color:var(--cream);font:600 1.5rem/1 "Josefin Sans",sans-serif}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th .play{position:absolute;left:8px;bottom:8px;width:34px;height:34px}
+.th .play::before{border-left-width:10px;border-block-width:6px}
+.shelf b{display:block;margin:11px 4px 0;font:600 1.08rem/1.2 "Josefin Sans",sans-serif}
+.shelf .tags{margin:8px 4px 0;gap:5px}.shelf .tags span{font-size:.82rem;padding:3px 10px}
+.adlist{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,3vw,40px);margin-top:clamp(44px,6vw,68px)}
+.adlist p{margin-top:8px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.adlist{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.adlist{grid-template-columns:minmax(0,1fr)}.window{margin-inline:-10px;border-radius:14px}}
+</style>
+<section class="band edge" id="ads"><div class="wrap">
+  <div class="adhead"><div><h2>Commercial Sound Design &amp; Mixing</h2><p class="lead">Finished sound for agencies, production houses and brands, from first foley to final master.</p></div>
   </div>
-</div>
-
-<div class="sec-light" id="instrumental">
-  <span class="s-label rv">Session Work</span>
-  <h2 class="dk rv">Recorded Bansuri Sessions</h2>
-  <div class="car rv">
-    <div class="car-vp">
-      <div class="car-track" id="ban-track">
-        <!-- YouTube widgets updated with .video-embed for perfect 16:9 scaling -->
-        <div class="car-slide"><div class="card-lt"><span class="c-lbl">Kuro Games — "Wuthering Waves" I</span><iframe class="video-embed" data-src="https://www.youtube.com/embed/pNS2StZLv8U" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
-        <div class="car-slide"><div class="card-lt"><span class="c-lbl">Kuro Games — "Wuthering Waves" II</span><iframe class="video-embed" data-src="https://www.youtube.com/embed/m9u1JgDZ3LM" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
-        <div class="car-slide"><div class="card-lt"><span class="c-lbl">Kuro Games — "Wuthering Waves" III</span><iframe class="video-embed" data-src="https://www.youtube.com/embed/gd115-0nmxU" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
-        <div class="car-slide"><div class="card-lt"><span class="c-lbl">Kuro Games — "Wuthering Waves" IV</span><iframe class="video-embed" data-src="https://www.youtube.com/embed/Ft7TEOzjnbk" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
-        <div class="car-slide"><div class="card-lt"><span class="c-lbl">Adani Connex — "Theek Hai"</span><iframe class="video-embed" data-src="https://www.youtube.com/embed/pmllGhN_Avw" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
-        <div class="car-slide"><div class="card-lt"><span class="c-lbl">Indie Collaboration</span><iframe class="video-embed" data-src="https://www.youtube.com/embed/gOu4I86LoO8?start=7" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
-        <div class="car-slide"><div class="card-lt"><span class="c-lbl">Live Recording</span><iframe class="video-embed" data-src="https://www.youtube.com/embed/nKlTjngwzQw?start=237" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
-      </div>
-    </div>
-    <button class="arr arr-blue prev" data-t="ban-track">&#10094;</button>
-    <button class="arr arr-blue next" data-t="ban-track">&#10095;</button>
-    <div class="dots lt" id="ban-dots"></div>
+  <div class="window">
+    <div class="stage"><div class="embed v169" id="screen"></div><div class="info" id="info" aria-live="polite"></div></div>
+    <div class="shelfhead"><h3>Browse the ads</h3><div class="arrows"><button id="aprev" aria-label="Scroll ads left"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12.500 3.500 6 10l6.500 6.500"/></svg></button><button id="anext" aria-label="Scroll ads right"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7.500 3.500 14 10l-6.500 6.500"/></svg></button></div></div>
+    <div class="shelf" id="shelf"></div>
   </div>
-</div>
-
-<div class="sec-dark" id="testimonials">
-  <div class="sec-dark-in">
-    <span class="s-label rv">Client Love</span>
-    <h2 class="wh rv">What People Say</h2>
-    <div class="car rv">
-      <div class="car-vp">
-        <div class="car-track" id="test-track">
-          <div class="car-slide">
-            <div class="card-dk" style="text-align:center;">
-              <p class="testi-text">"Working with Sarang on my latest single “Guldaste” was an absolute pleasure. He truly understood the emotion and depth of the song and elevated it beautifully through his mix and master. The vocals feel intimate yet powerful, the instrumentation sits perfectly, and the overall sound has a polished, professional warmth that made a huge difference to the final release. His attention to detail and clarity in execution genuinely enhanced the quality of the track. Highly recommended for any artist who wants their music to reach its full potential."</p>
-              <span class="c-lbl" style="margin-bottom:0;">– Kanhaiya Sharma, Indie Artist </span>
-            </div>
-          </div>
-          <div class="car-slide">
-            <div class="card-dk" style="text-align:center;">
-              <p class="testi-text">"I had the pleasure of working with Sarang, and I couldn’t be happier with the results. His skill on the Indian flute is outstanding, and he executed the project flawlessly. The recordings were delivered on time, perfectly edited, and beautifully captured every nuance of the performance. Highly professional, talented, and a joy to collaborate with. I would definitely work with him again and highly recommend him to anyone looking for exceptional flute recordings."</p>
-              <span class="c-lbl" style="margin-bottom:0;">– Emmanuel, Windhaven Bay Studios</span>
-            </div>
-          </div>
-          <div class="car-slide">
-            <div class="card-dk" style="text-align:center;">
-              <p class="testi-text">"Polished, clear, and full of life. A joy to work with."</p>
-              <span class="c-lbl" style="margin-bottom:0;">– Farukh, Fiverr Client</span>
-            </div>
-          </div>
-          <div class="car-slide">
-            <div class="card-dk" style="text-align:center;">
-              <p class="testi-text">"He was so calm and patient with me... he didn’t just deliver how I wanted it, but added his own touch and enhanced the song’s aura so beautifully!"</p>
-              <span class="c-lbl" style="margin-bottom:0;">– Antara, Indie Artist</span>
-            </div>
-          </div>
-          <div class="car-slide">
-            <div class="card-dk" style="text-align:center;">
-              <p class="testi-text">"Incredible attention to detail. The master sounds huge on every system I've tested it on. Highly recommended."</p>
-              <span class="c-lbl" style="margin-bottom:0;">– Chaitanya Nimai, Producer</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <button class="arr arr-gold prev" data-t="test-track">&#10094;</button>
-      <button class="arr arr-gold next" data-t="test-track">&#10095;</button>
-      <div class="dots" id="test-dots"></div>
-    </div>
+  <div class="adlist">
+    <div><h3>Dialogue cleanup</h3><p>Noise, hum and room tone reduced so every line and voice-over reads clearly.</p></div>
+    <div><h3>Sound design</h3><p>Transitions, product sounds and atmosphere made to fit the cut and the brand.</p></div>
+    <div><h3>Foley</h3><p>Footsteps, cloth and hands: the small details that make a frame believable.</p></div>
+    <div><h3>Mix and delivery</h3><p>Broadcast masters, with cutdowns and stems when the campaign needs them.</p></div>
   </div>
-</div>
+  <div class="acts"><a class="btn" href="#contact" data-pick="Advertisement sound design and mixing">Send a brief</a></div>
+</div></section>
 
-<div class="contact" id="contact">
-  <div class="contact-in">
-    <span class="s-label rv">Get in Touch</span>
-    <h2 class="dk rv">Tell me about your vision</h2>
-    
-    <div class="booking-card rv d1">
-      <div class="booking-text">
-        <h3>Prefer to talk it out?</h3>
-        <p>Schedule a free 30-minute meeting to discuss your audio problems and vision.</p>
-      </div>
-      <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/sfunauco/30min'});return false;" class="btn-a" style="background: var(--blue); color: var(--white); padding: 14px 28px;">📅 Pick a Time</a>
+<style>
+#flute{--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cg fill='%23dfeaec'%3E%3Cpath opacity='.3' d='M0 0H1440V52C1260 96 1080 88 860 58S420 30 240 62 60 84 0 70Z'/%3E%3Cpath opacity='.5' d='M0 0H1440V36C1240 78 1040 70 840 44S400 18 220 46 50 62 0 50Z'/%3E%3Cpath d='M0 0H1440V18C1230 58 1030 50 820 28S390 4 210 28 50 42 0 30Z'/%3E%3C/g%3E%3C/svg%3E");background:var(--grain),linear-gradient(180deg,#cfe2ea,#e2edf0 45%,#b9d5e1);overflow:hidden}
+.ftop{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:50px;height:50px;border-radius:50%;border:2px solid var(--navy);background:none;color:var(--navy);cursor:pointer;display:grid;place-items:center}
+.arrows button:hover{background:var(--navy);color:var(--cream)}
+.row{display:flex;gap:18px;margin-top:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--blue) transparent;padding:12px max(20px,calc(50vw - 600px)) 44px;scroll-padding-inline:max(20px,calc(50vw - 600px))}
+.row figure{flex:0 0 min(520px,84vw);scroll-snap-align:start}
+.row b{display:block;font:600 1.24rem/1.2 "Josefin Sans",sans-serif}.row figcaption{margin-top:14px}
+.fl{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,52px);margin-top:clamp(36px,5vw,56px)}
+.fl p{margin-top:8px}
+#fb-flute{margin-top:clamp(36px,5vw,56px);box-shadow:var(--lift);background:var(--grain) padding-box,linear-gradient(150deg,#fffaf0,#f1e5cd) padding-box,linear-gradient(150deg,#fff,#5f9bbb) border-box}
+@media(min-width:861px){#fb-flute blockquote{flex-basis:calc(50% - clamp(10px,1.5vw,20px))}}
+@media(max-width:860px){.fl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band edge" id="flute">
+  <div class="wrap ftop"><div><h2>Custom bansuri sessions</h2>
+    <p class="lead">Indian classical flute, written and recorded for your song, score, game or film. Sarang trained in both the Hindustani and Western traditions.</p></div>
+    <div class="arrows"><button id="prev" aria-label="Previous session"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12.500 3.500 6 10l6.500 6.500"/></svg></button><button id="next" aria-label="Next session"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7.500 3.500 14 10l-6.500 6.500"/></svg></button></div></div>
+  <div class="row" id="row" tabindex="0" role="region" aria-label="Session videos"></div>
+  <div class="wrap">
+    <div class="fl">
+      <div><h3>Custom recordings</h3><p>Melody hooks, full-length parts and layered harmonies, recorded remotely and delivered edited.</p></div>
+      <div><h3>Raga-informed arrangements</h3><p>Phrases shaped by the raga that suits your key and mood, or a simple line when the song asks for one.</p></div>
+      <div><h3>Any genre</h3><p>From Indian classical to pop, film score and game music, including Wuthering Waves for Kuro Games and campaigns for Wagh Bakri, Britannia and Adani.</p></div>
     </div>
-
-    <p class="rv" style="color:var(--muted);margin-bottom:24px;font-size:1.1rem;font-weight:400;">Or send me a message right here:</p>
-    
-    <a href="mailto:sfunauco@gmail.com" class="email-link rv">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      sfunauco@gmail.com
-    </a>
-
-    <form id="cform" action="https://api.web3forms.com/submit" method="POST" class="cform rv d1">
-      <input type="hidden" name="access_key" value="f4a1c423-89b7-4551-a0bd-ba051cc95b91">
-      <input type="hidden" name="subject" value="New Inquiry — SoundsFun Website">
-      <input type="hidden" name="redirect" value="https://soundsfun.co.in/thank-you.html">
-      <input type="checkbox" name="botcheck" style="display:none">
-      
-      <div class="frow">
-        <input type="text"  name="name"  placeholder="Your Name"  required>
-        <input type="email" name="email" placeholder="Your Email" required>
-      </div>
-      <textarea name="message" placeholder="Tell me about your track..." required></textarea>
-      <button type="submit" class="cform-btn">Send Message ✦</button>
-    </form>
-
-    <div class="socials rv d2">
-      <a href="https://www.instagram.com/bansuri_vaadak/" target="_blank" rel="noopener" class="soc ig" title="Instagram">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
-        </svg>
-      </a>
-      <a href="https://www.youtube.com/channel/UC8XmH1Ilf188olUPKVcf_ow" target="_blank" rel="noopener" class="soc yt" title="YouTube">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/>
-        </svg>
-      </a>
-      
-      <!-- Corrected LinkedIn Link -->
-      <a href="https://www.linkedin.com/in/sarang-gupta-a3412316b?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B2wzDyTKfSk686OY%2BThz8sw%3D%3D" target="_blank" rel="noopener" class="soc li" title="LinkedIn">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-          <rect x="2" y="9" width="4" height="12"></rect>
-          <circle cx="4" cy="4" r="2"></circle>
-        </svg>
-      </a>
-      
-      <a href="https://www.fiverr.com/sarangmusic" target="_blank" rel="noopener" class="soc fv" title="Fiverr">
-        fiverr<span class="fv-dot">.</span>
-      </a>
-    </div>
+    <div class="fb" id="fb-flute" role="region" aria-label="Client feedback on flute sessions"></div>
+    <div class="acts"><a class="btn" href="#contact" data-pick="Bansuri session">Request a session</a></div>
   </div>
-</div>
+</section>
 
-<footer>
-  <p>© 2026 Sounds Fun Audio Company &nbsp;·&nbsp; Mumbai, India &nbsp;·&nbsp; <a href="mailto:sfunauco@gmail.com">sfunauco@gmail.com</a></p>
-  
-  <div class="msme-badge rv d1">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      <polyline points="9 12 11 14 15 10"/>
-    </svg>
-    <span>Govt. of India <strong>Udyam Registered MSME</strong></span>
-  </div>
-</footer>
+<style>
+#about{--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cg fill='%23b9d5e1'%3E%3Cpath opacity='.3' d='M0 0H1440V52C1260 96 1080 88 860 58S420 30 240 62 60 84 0 70Z'/%3E%3Cpath opacity='.5' d='M0 0H1440V36C1240 78 1040 70 840 44S400 18 220 46 50 62 0 50Z'/%3E%3Cpath d='M0 0H1440V18C1230 58 1030 50 820 28S390 4 210 28 50 42 0 30Z'/%3E%3C/g%3E%3C/svg%3E");background:var(--grain),linear-gradient(180deg,#fcf5e8 35%,#f0e3ca)}
+.why{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
+#morph{display:block;width:100%;height:auto;margin-bottom:34px}
+.why .lead+.lead{margin-top:14px}
+.me{text-align:center}.me img{width:min(360px,80%);height:auto;border-radius:50%;border:10px solid transparent;background:linear-gradient(150deg,#e6f1f5,#5f9bbb) border-box;box-shadow:0 22px 48px #0d2b4530}
+.me b{display:block;margin-top:16px;font:600 1.4rem/1.2 "Josefin Sans",sans-serif}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band edge" id="about"><div class="wrap why">
+  <div><svg id="morph" viewBox="0 0 640 130" role="img" aria-label="A line that starts as a sea wave and turns into an audio waveform"></svg>
+    <h2>Why a wave?</h2>
+    <p class="lead">Audio is a waveform before it is anything else. The wave in our logo is a plain reference to that, and to the way we like to work.</p>
+    <p class="lead">The ocean shapes a coastline by returning to it. We approach a mix the same way: listen, adjust, come back with fresh ears, and sign off when it holds up everywhere it will be heard.</p></div>
+  <figure class="me"><img src="Images/sarang.jpg" alt="Sarang Gupta" width="360" height="360"><figcaption><b>Sarang Gupta</b>Founder, engineer and bansuri player</figcaption></figure>
+</div></section>
 
-<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+<style>
+#contact{--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cg fill='%23f0e3ca'%3E%3Cpath opacity='.3' d='M0 0H1440V52C1260 96 1080 88 860 58S420 30 240 62 60 84 0 70Z'/%3E%3Cpath opacity='.5' d='M0 0H1440V36C1240 78 1040 70 840 44S400 18 220 46 50 62 0 50Z'/%3E%3Cpath d='M0 0H1440V18C1230 58 1030 50 820 28S390 4 210 28 50 42 0 30Z'/%3E%3C/g%3E%3C/svg%3E");background:var(--ripple-d),radial-gradient(80% 70% at 10% 90%,#1d5f9080,transparent),linear-gradient(180deg,#123c5e,#0d2b45)}
+.con{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,6vw,88px);align-items:start}
+.mail{display:inline-block;margin-top:22px;font-size:1.2rem;font-weight:600}
+.book{margin-top:36px;border-radius:14px;border:1px solid #8fbad066;background:linear-gradient(150deg,#2a6f9f,#174b74);box-shadow:0 16px 36px #081f3459;padding:clamp(22px,3vw,32px);scroll-margin-top:100px}
+.book p{margin:8px 0 20px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:grid;gap:7px;font-weight:600}.full{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:50px;padding:11px 14px;border:2px solid transparent;border-radius:4px;background:var(--cream);color:var(--navy);font:400 1rem/1.4 "Hanken Grotesk",sans-serif}
+textarea{min-height:150px;resize:vertical}
+.foot{background:linear-gradient(180deg,#0a2540,#061a2c);color:var(--cream);padding-block:40px}
+.foot .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px 48px;align-items:center}
+.foot .brand img{width:62px;height:62px}
+.soc{display:flex;flex-wrap:wrap;gap:4px 24px}.soc a{padding-block:10px}
+.badges{display:flex;flex-wrap:wrap;gap:12px}
+.msme{display:flex;align-items:center;gap:14px;min-height:66px;border-radius:10px;padding:10px 18px;line-height:1.3;background:linear-gradient(180deg,#fffaf0,#ecdfc6);color:var(--navy);text-decoration:none;box-shadow:0 8px 20px #04121f66}
+.msme img{flex:none;width:80px;height:auto}
+.msme svg{flex:none}.msme b{display:block}
+.legal .motto{font:600 1.2rem/1.3 "Josefin Sans",sans-serif}
+.legal{grid-column:1/-1;border-top:1px solid #ffffff2b;padding-top:20px;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+@media(max-width:860px){.con,.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.badges{flex-direction:column}.band{padding-block:64px}.band.edge{padding-top:88px}.legal{flex-direction:column}}
+</style>
+<section class="band dark edge" id="contact"><div class="wrap con">
+  <div><h2>Tell us what you are making</h2>
+    <p class="lead">A song, a campaign or a flute line. Share a little about it and we will take it from there.</p>
+    <a class="mail" href="mailto:sfunauco@gmail.com">sfunauco@gmail.com</a>
+    <div class="book" id="book"><h3>Prefer to talk it out?</h3><p>Book a free 30-minute call to go through your project.</p><a class="btn" id="cal" href="https://calendly.com/sfunauco/30min" target="_blank" rel="noopener">Pick a time</a></div></div>
+  <form id="form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="f4a1c423-89b7-4551-a0bd-ba051cc95b91">
+    <input type="hidden" name="subject" value="New Inquiry — SoundsFun Website">
+    <input type="hidden" name="redirect" value="https://soundsfun.co.in/thank-you.html">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
+    <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
+    <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    <label class="full">What do you need?<select id="f-service" name="service"><option>Song mixing and mastering</option><option>Advertisement sound design and mixing</option><option>Bansuri session</option><option>Something else</option></select></label>
+    <label class="full">About the project<textarea id="f-about" name="message" required placeholder="Deadline, links, references"></textarea></label>
+    <div class="full"><button class="btn">Send message</button></div>
+  </form>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <a class="brand" href="#top"><img src="Images/logo.webp" alt="" width="62" height="62"><span>Sounds Fun<br>Audio Company</span></a>
+  <div class="soc"><a href="https://www.instagram.com/bansuri_vaadak/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/channel/UC8XmH1Ilf188olUPKVcf_ow" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/sarang-gupta-a3412316b" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div class="badges"><a class="msme" href="https://www.fiverr.com/sarangmusic" target="_blank" rel="noopener"><img src="Images/fiverr-logo.png" alt="Fiverr" width="80" height="24"><span><b>40+</b>five-star orders</span></a>
+  <div class="msme"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Govt. of India<b>Udyam Registered MSME</b></span></div></div>
+  <div class="legal"><span class="motto">Engineered to sound right. Crafted to sound fun.</span><span>© 2026 Sounds Fun Audio Company, Mumbai, India</span><a href="mailto:sfunauco@gmail.com">sfunauco@gmail.com</a></div>
+</div></footer>
 
 <script>
-/* NAV */
-const nav = document.getElementById('sitenav');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), { passive:true });
+{
+const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rnd=s=>{const v=Math.sin(s*127.1)*43758.5453;return v-Math.floor(v)};
+const bars=(n,seed,lo=12)=>Array.from({length:n},(_,i)=>Math.round(lo+(100-lo)*(.35+.65*Math.abs(Math.sin(i*.21+seed)))*(.35+.65*rnd(i+seed*50))));
 
-/* MOBILE MENU */
-function toggleMob() {
-  const m = document.getElementById('mobileMenu'), b = document.getElementById('burger');
-  const open = m.classList.toggle('open');
-  b.classList.toggle('open', open);
-  document.body.style.overflow = open ? 'hidden' : '';
-}
-function closeMob() {
-  document.getElementById('mobileMenu').classList.remove('open');
-  document.getElementById('burger').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.getElementById('mobileMenu').addEventListener('click', e => { if (e.target === e.currentTarget) closeMob(); });
+/* Menu */
+const nav=$('nav'), menu=$('menu'), shut=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'};
+menu.onclick=()=>shut(!nav.classList.contains('open'));
+nav.onclick=e=>{if(e.target.closest('a'))shut(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')shut(false)});
 
-/* CAROUSEL WITH LAZY LOAD OPTIMIZATION */
-function initCar(trackId, dotsId) {
-  const track = document.getElementById(trackId); if (!track) return;
-  const total = track.children.length; let idx = 0;
-  const dotsEl = document.getElementById(dotsId);
-  
-  if (dotsEl) {
-    for (let i = 0; i < total; i++) {
-      const d = document.createElement('button');
-      d.className = 'dot' + (i === 0 ? ' on' : '');
-      d.setAttribute('aria-label', 'Slide '+(i+1));
-      d.addEventListener('click', () => go(i));
-      dotsEl.appendChild(d);
-    }
-  }
-  
-  function sync() { 
-    if (dotsEl) Array.from(dotsEl.children).forEach((d,i) => d.classList.toggle('on', i === idx)); 
-    
-    // Lazy Load Trigger: Only inject the iframe source if the slide is currently being viewed
-    const activeSlide = track.children[idx];
-    if (activeSlide) {
-      const iframe = activeSlide.querySelector('iframe');
-      if (iframe && iframe.hasAttribute('data-src')) {
-        iframe.setAttribute('src', iframe.getAttribute('data-src'));
-        iframe.removeAttribute('data-src'); // Prevent it from reloading on next interaction
-      }
-    }
-  }
+/* Sea made of waveform bars */
+const cv=$('sea'), cx=cv.getContext('2d'); let W=0,H=0,run=0;
+const layers=[[['#c3dce6','#8fbad0'],.08,.11,.0052,.00010,0],[['#5b9abf','#2a6c9a'],.32,.10,.0066,-.00013,2],[['#1b4c72','#0d2b45'],.56,.08,.0080,.00016,4]];
+const draw=t=>{cx.clearRect(0,0,W,H);
+  for(const [c,top,amp,k,sp,ph] of layers){const g=cx.createLinearGradient(0,H*top,0,H*.95);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);cx.fillStyle=g;cx.beginPath();
+    for(let x=0,i=0;x<W+9;x+=9,i++){
+      const swell=Math.sin(x*k+t*sp*2+ph)*.62+Math.sin(x*k*2.3-t*sp*1.4+ph)*.38;
+      const y=H*(top+amp*(1-swell)*.9+.09*rnd(i+ph*31)*(1+.18*Math.sin(t*.0009+i)));
+      cx.roundRect(x,y,6,H-y+6,3)}
+    cx.fill()}
+  cx.fillStyle='#0d2b45';cx.fillRect(0,H-5,W,5)};
+const loop=t=>{if(!run)return;draw(t);requestAnimationFrame(loop)};
+const seaRo=new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw(performance.now())});seaRo.observe(cv);
+if(!still){const seaIo=new IntersectionObserver(([e])=>{const on=e.isIntersecting;if(on&&!run){run=1;requestAnimationFrame(loop)}else if(!on)run=0});seaIo.observe(cv)}
 
-  function go(i) {
-    idx = (i + total) % total;
-    track.style.transform = `translateX(-${idx * track.parentElement.offsetWidth}px)`;
-    sync();
-  }
-  
-  document.querySelectorAll(`.arr[data-t="${trackId}"]`).forEach(b => b.addEventListener('click', () => go(b.classList.contains('next') ? idx+1 : idx-1)));
-  window.addEventListener('resize', () => { track.style.transform = `translateX(-${idx * track.parentElement.offsetWidth}px)`; }, { passive:true });
-  
-  let tx = 0;
-  track.parentElement.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive:true });
-  track.parentElement.addEventListener('touchend',   e => { const d = tx - e.changedTouches[0].clientX; if (Math.abs(d) > 38) go(d > 0 ? idx+1 : idx-1); }, { passive:true });
+/* Embedded players */
+const boxes=new Map();
+const paint=(box,{src,title,allow})=>{box.replaceChildren();
+  const f=document.createElement('iframe');f.title=title;f.allow=allow;f.loading='lazy';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=src;box.append(f)};
+const mount=(box,o)=>{boxes.set(box,o);paint(box,o)};
+const yt=(id,title,auto)=>({title,src:`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1${auto?'&autoplay=1':''}`,allow:'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write'});
+const am=(path,title)=>({title,src:`https://embed.music.apple.com/in/album/${path}&theme=light`,allow:'autoplay *; encrypted-media *; fullscreen *; clipboard-write'});
+const sc=(n,title)=>({title,src:`https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${n}&color=%231d5f90&visual=false`,allow:'autoplay; encrypted-media'});
+/* One player at a time: starting one resets the player used before it. */
+let used=null;
+addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f?.tagName!=='IFRAME'||f===used)return;if(used?.isConnected){const b=used.parentElement;paint(b,{...boxes.get(b),src:boxes.get(b).src.replace('&autoplay=1','')})}used=f},0));
 
-  // Initialize the first iframe
-  sync();
-}
+/* Tracks */
+const tracks=[['Mangalam','Composed, Mixed &amp; Mastered',am('mangalam-feat-devanand-sp-nimai-chaitanya/6802576770?i=6802576863','Mangalam (feat. Devanand SP & Nimai Chaitanya)'),'Mangalam (feat. Devanand SP &amp; Nimai Chaitanya)'],['Guldaste','Mix and master',am('guldaste-feat-vaishnavi-khutail-nimai-chaitanya/1876467065?i=1876467067','Guldaste')],['Tu Hai','Mix and master',am('tu-hai/1895406867?i=6763628268','Tu Hai')],['Hurricane','Mix and master',sc(1967292587,'Hurricane')],['Seeds of Your Sorrow','Mix and master',sc(1909235024,'Seeds of Your Sorrow')],['Make You Dance','Mix and master',sc(1911296819,'Make You Dance')]];
+$('tracks').innerHTML=tracks.map(([n,r],i)=>`<button type="button" aria-pressed="${!i}"><span class="play"></span><span><b>${n}</b><small>${r}</small></span><span class="wf" aria-hidden="true">${bars(34,i+1).map(h=>`<i style="height:${h}%"></i>`).join('')}</span></button>`).join('');
+const press=(list,el)=>[...list.children].forEach(b=>b.setAttribute('aria-pressed',b===el));
+const load=t=>{mount($('player'),t[2]);$('credit-line').innerHTML=`<b>${t[3]||t[0]}</b><br>${t[1]}`};
+load(tracks[0]);
+$('tracks').onclick=e=>{const b=e.target.closest('button');if(!b)return;press($('tracks'),b);load(tracks[[...$('tracks').children].indexOf(b)]);$('player').scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})};
 
-initCar('mix-track','mix-dots');
-initCar('ban-track','ban-dots');
-initCar('test-track','test-dots');
+/* Ad showcase. To add an ad, add one entry. */
+const ads=[
+{id:'vZ4K6R-5ebM',brand:'Tanishq',t:'Tanishq USA: This India Wali Diwali',tags:['Sound Design','Foley','Dialogue Polish','Stereo Mix & Master'],d:'A Diwali film for Tanishq USA that has to hold its festive warmth for nearly three minutes. We built the ambiences and detailed jewellery foley, restored the dialogue, and balanced voice, score and effects into one consistent master.',x:'Sound Design, Foley, Dialogue Polish, Broadcast Masters'},
+{id:'GRowzUaUyYk',brand:'Airtel',t:'Airtel 5G Plus: Fayde ki Deal',tags:['Sound Design','Foley','Dialogue Polish','Stereo Mix & Master'],d:'A 30-second Airtel comedy spot where every punchline has to land on time. We cut snappy effects and accents to the jokes, kept the quick dialogue clean and upfront, and finished a tight, punchy master.',x:'Sound Design, Foley, Dialogue Cleanup, Broadcast Masters'},
+{id:'YVkbuuq-HLc',brand:'Kotak',t:'Kotak: Turning Plans into Possibilities',tags:['Sound Design','Foley','Dialogue Polish','Stereo Mix'],d:'A Kotak Deal Delights film about a woman building her own business, carried by quiet optimism. We designed natural ambiences and custom store foley, cleaned the dialogue, and mixed it to stay warm and clear on any speaker.',x:'Sound Design, Foley, Dialogue Restoration, Broadcast Masters'},
+{id:'3qOOcpKZ7Wc',brand:'Kotak',t:'Kotak: Making Room for New Beginnings',tags:['Sound Design','Foley','Stereo Mix & Master'],d:'A tender Kotak home-loan film about adoption and a new home, where the pauses matter as much as the words. We shaped room tone and small domestic movement, then made space for dialogue and score to sit together.',x:'Sound Design, Foley, Broadcast Masters, Stems'},
+{id:'uMt7SLDviHI',brand:'Kotak',t:'Kotak: Celebrating Reunions and New Beginnings',tags:['Sound Design','Foley','Dialogue Polish','Stereo Mix'],d:'A bittersweet Kotak homecoming film that moves from longing to relief. We synced travel and interior foley, shaped the transitions between scenes, and kept the voices natural and conversational through the final mix.',x:'Sound Design, Foley, Dialogue Polish, Broadcast Masters, DME Stems'},
+{id:'_QrOFgvV57g',brand:'Kotak',t:'Kotak: Powering Your Next Upgrade',tags:['Sound Design','Foley','Dialogue Polish','Stereo Mix & Master'],d:'A Kotak film about learning something new, paced to build momentum scene by scene. We layered modern foley with digital and study accents, and held the dialogue steady and clear as the music grows.',x:'Sound Design, Foley, Dialogue Mix, Broadcast Masters'}];
+const show=(a,auto)=>{mount($('screen'),yt(a.id,a.t,auto));
+  $('info').innerHTML=`<h3>${a.t}</h3><div class="tags">${a.tags.map(t=>`<span>${t}</span>`).join('')}</div><p>${a.d}</p><p class="tech"><b>Deliverables:</b> ${a.x}</p>`};
+$('shelf').innerHTML=ads.map((a,i)=>`<button type="button" aria-pressed="${!i}"><span class="th">${a.brand}<img src="https://i.ytimg.com/vi/${a.id}/mqdefault.jpg" alt="" loading="lazy"><span class="play"></span></span><b>${a.t}</b><span class="tags">${a.tags.slice(0,2).map(t=>`<span>${t}</span>`).join('')}</span></button>`).join('');
+$('shelf').querySelectorAll('img').forEach(m=>{const gone=()=>m.remove();m.addEventListener('error',gone);if(m.complete&&!m.naturalWidth&&m.currentSrc)gone()});
+show(ads[0]);
+$('shelf').onclick=e=>{const b=e.target.closest('button');if(!b)return;press($('shelf'),b);show(ads[[...$('shelf').children].indexOf(b)],true);$('screen').scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})};
+const slide=(el,d)=>el.scrollBy({left:d*(el.firstElementChild.offsetWidth+18),behavior:still?'auto':'smooth'});
+$('aprev').onclick=()=>slide($('shelf'),-1);$('anext').onclick=()=>slide($('shelf'),1);
 
-/* REVEAL */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:0.08 });
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
+/* Flute sessions */
+const vids=[['gd115-0nmxU','Where the Reactor Drive Shines'],['Ft7TEOzjnbk','When the Solistree Slumbers'],['pNS2StZLv8U','To Bright Warm Gold'],['m9u1JgDZ3LM','Moments of a Tranquil Sunset']];
+const row=$('row');
+row.innerHTML=vids.map(([,n])=>`<figure><div class="embed v169"></div><figcaption><b>${n}</b>Wuthering Waves, Kuro Games</figcaption></figure>`).join('');
+vids.forEach(([id,n],i)=>mount(row.children[i].firstElementChild,yt(id,n)));
+$('prev').onclick=()=>slide(row,-1);$('next').onclick=()=>slide(row,1);
+row.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();slide(row,e.key==='ArrowRight'?1:-1)}};
 
-/* FORM - Redirect & Data Save */
-const cf = document.getElementById('cform');
-if (cf) {
-  cf.addEventListener('submit', function() {
-    sessionStorage.setItem('sf_name', cf.querySelector('[name="name"]').value);
-    sessionStorage.setItem('sf_email', cf.querySelector('[name="email"]').value);
-    sessionStorage.setItem('sf_message', cf.querySelector('[name="message"]').value);
-  });
+
+/* Client feedback, quoted word for word */
+const fv='5-star review on Fiverr';
+const feedback=(id,title,list)=>{const el=$(id);
+  el.innerHTML=`<div class="fbtop"><h3>${title}</h3><div class="arrows"><button type="button" aria-label="Previous feedback">${$('prev').innerHTML}</button><button type="button" aria-label="Next feedback">${$('next').innerHTML}</button></div></div><div class="fbrow" tabindex="0">${list.map(([q,n,w])=>`<blockquote><p>“${q}”</p><footer><b>${n}</b><small>${w}</small></footer></blockquote>`).join('')}</div><div class="fbdots" aria-hidden="true">${list.map(()=>'<i></i>').join('')}</div>`;
+  const rw=el.querySelector('.fbrow'),dots=[...el.querySelectorAll('.fbdots i')],[a,b]=el.querySelectorAll('button');
+  const w=()=>rw.children[1].offsetLeft-rw.children[0].offsetLeft, max=()=>rw.scrollWidth-rw.clientWidth;
+  const mark=()=>{const at=Math.round(rw.scrollLeft/w()),n=Math.round(rw.clientWidth/w())||1;dots.forEach((d,i)=>d.classList.toggle('on',i>=at&&i<at+n))};
+  let to=0,busy=0;
+  const go=d=>{const last=Math.round(max()/w());if(Date.now()>busy)to=Math.round(rw.scrollLeft/w());to=(to+d+last+1)%(last+1);busy=Date.now()+700;rw.scrollTo({left:to*w(),behavior:still?'auto':'smooth'})};
+  a.onclick=()=>go(-1);b.onclick=()=>go(1);rw.addEventListener('scroll',mark,{passive:true});
+  rw.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}};
+  const fbRo=new ResizeObserver(()=>{rw.scrollTo({left:Math.round(rw.scrollLeft/w())*w(),behavior:'instant'});mark()});fbRo.observe(rw)};
+feedback('fb-mix','Client feedback',[
+['The vocals feel intimate yet powerful, the instrumentation sits perfectly, and the overall sound has a polished, professional warmth that made a huge difference to the final release.','Kanhaiya Sharma','Indie artist, on “Guldaste”'],
+['Incredible attention to detail. The master sounds huge on every system I\'ve tested it on. Highly recommended.','Chaitanya Nimai','Producer'],
+['Sarang did an amazing job! He took the time to understand my project and the direction I wanted to go. Would highly recommend working with him.','jamilawrites, United States',fv+', mixing'],
+['He was so calm and patient with me... he didn’t just deliver how I wanted it, but added his own touch and enhanced the song’s aura so beautifully!','Antara','Indie artist'],
+['Polished, clear, and full of life. A joy to work with.','Farukh','Fiverr client']]);
+feedback('fb-flute','What flute clients say',[
+['Working with Sarang was exceptional! He instantly knew how to make my song great, and his playing is amazing! Even though we are separated by over 5000 kilometers, he always responded quickly and professionally. I would definitely order once again!','Fabian, Poland',fv],
+['Sarang clearly understood the brief and delivered a great quality recording which matched or exceeded our expectations.','Phil, Israel',fv],
+['His skill on the Indian flute is outstanding, and he executed the project flawlessly. The recordings were delivered on time, perfectly edited, and beautifully captured every nuance of the performance.','Emmanuel','Windhaven Bay Studios'],
+['Excellent working with Sarang, such talent!','Jason, United Kingdom',fv],
+['Very good delivery and professional','nawabtosh, United States',fv]]);
+
+/* Sea wave turning into a waveform */
+let d='M0 65';for(let x=4;x<=300;x+=4)d+=`L${x} ${(65-Math.sin(x*.042)*38).toFixed(1)}`;
+let b='';for(let x=312,i=0;x<636;x+=9,i++){const h=10+(Math.abs(Math.sin(x*.042))*62+16)*(.4+.6*rnd(i+9));b+=`<rect x="${x}" y="${65-h/2}" width="5" height="${h}" rx="2.500"/>`}
+$('morph').innerHTML=`<path d="${d}" fill="none" stroke="#1d5f90" stroke-width="6" stroke-linecap="round"/><g fill="#0d2b45">${b}</g>`;
+
+/* Form */
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$('f-service').value=a.dataset.pick}));
+$('form').onsubmit=()=>{try{['name','email','message'].forEach(k=>sessionStorage.setItem('sf_'+k,$('form').elements[k].value))}catch{}};
+/* Calendly opens over the page; without it the link opens the booking page */
+$('cal').onclick=e=>{if(window.Calendly){e.preventDefault();Calendly.initPopupWidget({url:'https://calendly.com/sfunauco/30min'})}};
 }
 </script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </body>
 </html>
