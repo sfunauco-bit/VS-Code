@@ -310,7 +310,8 @@ a{color:inherit;text-underline-offset:.25em}
   <div><svg id="morph" viewBox="0 0 640 130" role="img" aria-label="A line that starts as a sea wave and turns into an audio waveform"></svg>
     <h2>Why a wave?</h2>
     <p class="lead">Audio is a waveform before it is anything else. The wave in our logo is a plain reference to that, and to the way we like to work.</p>
-    <p class="lead">The ocean shapes a coastline by returning to it. We approach a mix the same way: listen, adjust, come back with fresh ears, and sign off when it holds up everywhere it will be heard.</p></div>
+    <p class="lead">The ocean shapes a coastline by returning to it. We approach a mix the same way: listen, adjust, come back with fresh ears, and sign off when it holds up everywhere it will be heard.</p>
+    <div class="acts"><a class="btn line" href="about.html">More about Sarang</a></div></div>
   <figure class="me"><img src="Images/sarang.jpg" alt="Sarang Gupta" width="360" height="360"><figcaption><b>Sarang Gupta</b>Founder, engineer and bansuri player</figcaption></figure>
 </div></section>
 
@@ -341,7 +342,7 @@ textarea{min-height:150px;resize:vertical}
   <div><h2>Tell us what you are making</h2>
     <p class="lead">A song, a campaign or a flute line. Share a little about it and we will take it from there.</p>
     <a class="mail" href="mailto:sfunauco@gmail.com">sfunauco@gmail.com</a>
-    <div class="book" id="book"><h3>Prefer to talk it out?</h3><p>Book a free 30-minute call to go through your project.</p><a class="btn" id="cal" href="https://calendly.com/sfunauco/30min" target="_blank" rel="noopener">Pick a time</a></div></div>
+    <div class="book" id="book"><h3>Prefer to talk it out?</h3><p>Book a free call to go through your project.</p><a class="btn" id="cal" href="https://calendly.com/sfunauco/30min" target="_blank" rel="noopener">Pick a time</a></div></div>
   <form id="form" action="https://api.web3forms.com/submit" method="POST">
     <input type="hidden" name="access_key" value="f4a1c423-89b7-4551-a0bd-ba051cc95b91">
     <input type="hidden" name="subject" value="New Inquiry — SoundsFun Website">
@@ -492,7 +493,7 @@ $('morph').innerHTML=`<path d="${d}" fill="none" stroke="#1d5f90" stroke-width="
 
 /* Form */
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$('f-service').value=a.dataset.pick}));
-$('form').onsubmit=()=>{try{['name','email','message'].forEach(k=>sessionStorage.setItem('sf_'+k,$('form').elements[k].value))}catch{}};
+$('form').onsubmit=()=>{try{['name','email','service','message'].forEach(k=>sessionStorage.setItem('sf_'+k,$('form').elements[k].value))}catch{}};
 /* Calendly opens over the page; without it the link opens the booking page */
 $('cal').onclick=e=>{if(window.Calendly){e.preventDefault();Calendly.initPopupWidget({url:'https://calendly.com/sfunauco/30min'})}};
 }
