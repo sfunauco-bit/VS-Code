@@ -329,13 +329,13 @@ const paint=(box,{src,title,allow})=>{box.replaceChildren();
 const mount=(box,o)=>{boxes.set(box,o);paint(box,o)};
 const yt=(id,title,auto)=>({title,src:`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1${auto?'&autoplay=1':''}`,allow:'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write'});
 const am=(path,title)=>({title,src:`https://embed.music.apple.com/in/album/${path}&theme=light`,allow:'autoplay *; encrypted-media *; fullscreen *; clipboard-write'});
-const sc=(n,title)=>({title,src:`https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${n}&color=%231d5f90&visual=false`,allow:'autoplay; encrypted-media'});
+const sc=(n,title)=>({title,src:`https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${n}&color=%231d5f90&visual=false&show_artwork=false&show_user=false&sharing=false&buying=false&download=false`,allow:'autoplay; encrypted-media'});
 /* One player at a time: starting one resets the player used before it. */
 let used=null;
 addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f?.tagName!=='IFRAME'||f===used)return;if(used?.isConnected){const b=used.parentElement;paint(b,{...boxes.get(b),src:boxes.get(b).src.replace('&autoplay=1','')})}used=f},0));
 
 /* Tracks */
-const tracks=[['Mangalam','Composed, Mixed &amp; Mastered',am('mangalam-feat-devanand-sp-nimai-chaitanya/6802576770?i=6802576863','Mangalam (feat. Devanand SP & Nimai Chaitanya)'),'Mangalam (feat. Devanand SP &amp; Nimai Chaitanya)'],['Guldaste','Mix and master',am('guldaste-feat-vaishnavi-khutail-nimai-chaitanya/1876467065?i=1876467067','Guldaste')],['Tu Hai','Mix and master',am('tu-hai/1895406867?i=6763628268','Tu Hai')],['Hurricane','Mix and master',sc(1967292587,'Hurricane')],['Seeds of Your Sorrow','Mix and master',sc(1909235024,'Seeds of Your Sorrow')],['Make You Dance','Mix and master',sc(1911296819,'Make You Dance')]];
+const tracks=[['Mangalam','Composed, Mixed &amp; Mastered',am('mangalam-feat-devanand-sp-nimai-chaitanya/6802576770?i=6802576863','Mangalam (feat. Devanand SP & Nimai Chaitanya)'),'Mangalam (feat. Devanand SP &amp; Nimai Chaitanya)'],['Guldaste','Mix and master',am('guldaste-feat-vaishnavi-khutail-nimai-chaitanya/1876467065?i=1876467067','Guldaste')],['Tu Hai','Mix and master',am('tu-hai/1895406867?i=6763628268','Tu Hai')],['Hurricane','Demo mix and master',sc(1967292587,'Hurricane')],['Seeds of Your Sorrow','Mix and master',sc(1909235024,'Seeds of Your Sorrow')],['Make You Dance','Demo mix and master',sc(1911296819,'Make You Dance')]];
 $('tracks').innerHTML=tracks.map(([n,r],i)=>`<button type="button" aria-pressed="${!i}"><span class="play"></span><span><b>${n}</b><small>${r}</small></span><span class="wf" aria-hidden="true">${bars(34,i+1).map(h=>`<i style="height:${h}%"></i>`).join('')}</span></button>`).join('');
 const press=(list,el)=>[...list.children].forEach(b=>b.setAttribute('aria-pressed',b===el));
 const load=t=>{mount($('player'),t[2]);$('credit-line').innerHTML=`<b>${t[3]||t[0]}</b><br>${t[1]}`};
