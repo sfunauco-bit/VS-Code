@@ -325,7 +325,14 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentEleme
 .frame{position:absolute;left:0;top:0;z-index:2;border:2px solid var(--blue);border-radius:14px;box-shadow:0 10px 22px #1d5f9038;pointer-events:none;transition:transform .55s var(--ease)}
 .shelf .lv{position:absolute;inset:0;margin:auto;color:var(--navy);opacity:0;transition:opacity .3s ease-out}.shelf .play::before{transition:opacity .3s ease-out}.shelf [aria-pressed=true] .lv{opacity:1}.shelf [aria-pressed=true] .play::before{opacity:0}
 .th{position:relative;display:grid;place-content:center;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:linear-gradient(150deg,#3a82b0,#143f62);color:var(--cream);font:600 1.5rem/1 "Josefin Sans",sans-serif}
-.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic{position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:auto}
+.pic.small{transform:scale(1.07)} /* cover already trims the 4:3 bars; this hides the thin side bars */
+.face{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;overflow:hidden;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.face::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#081f3459,#081f3414 55%);transition:opacity .3s ease-out}
+.face .play{position:absolute;z-index:1;inset:0;margin:auto;width:52px;height:52px;box-shadow:0 6px 20px #04121f73}#screen .play{width:64px;height:64px}#screen .play::before{margin-left:4px;border-left-width:18px;border-block-width:11px}
+.face:focus-visible{outline-offset:-4px}
+.face:active .play{transform:scale(.94);transition-duration:.09s}
+@media(hover:hover){.face:hover .play{transform:scale(1.06)}.face:hover::after{opacity:.55}}
 .th .play{position:absolute;left:8px;bottom:8px;width:34px;height:34px}
 .th .play::before{border-left-width:10px;border-block-width:6px}
 .shelf b{display:block;margin:11px 4px 0;font:600 1.08rem/1.2 "Josefin Sans",sans-serif}
@@ -494,15 +501,25 @@ if(!still){const seaIo=new IntersectionObserver(([e])=>{const on=e.isIntersectin
 
 /* Embedded players */
 const boxes=new Map();
-const paint=(box,{src,title,allow})=>{box.replaceChildren();
-  const f=document.createElement('iframe');if(src.includes('soundcloud'))f.className='sc';f.title=title;f.allow=allow;f.setAttribute('frameborder','0');f.setAttribute('scrolling','no');f.loading='lazy';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=src;box.append(f)};
+/* Video pictures: YouTube's 1280x720 first, then the smaller sizes. A 120px answer is YouTube's grey "no picture" card. */
+const sizes=['maxresdefault','sddefault','hqdefault'];
+const shot=(id,n)=>`https://i.ytimg.com/vi/${id}/${sizes[n]}.jpg`;
+const thumb=(id,eager)=>{const m=new Image();let n=0;m.alt='';m.className='pic';m.decoding='async';m.loading=eager?'eager':'lazy';m.width=1280;m.height=720;
+  const next=()=>{if(++n<sizes.length)m.src=shot(id,n);else m.remove()};
+  m.onerror=next;m.onload=()=>{if(m.naturalWidth<=120)return next();m.classList.toggle('small',m.naturalWidth/m.naturalHeight<1.5)};m.src=shot(id,0);return m};
+/* Videos rest as a sharp picture with a play button. The real player loads when it is pressed. */
+const paint=(box,{id,src,title,allow},live)=>{box.replaceChildren();
+  if(id&&!live){const b=document.createElement('button');b.type='button';b.className='face';b.setAttribute('aria-label','Play '+title);b.append(thumb(id,box.id==='screen'));b.insertAdjacentHTML('beforeend','<span class="play"></span>');b.onclick=()=>{play(box);box.firstElementChild.focus?.({preventScroll:true})};box.append(b);return}
+  const f=document.createElement('iframe');if(src.includes('soundcloud'))f.className='sc';f.title=title;f.allow=allow;f.setAttribute('frameborder','0');f.setAttribute('scrolling','no');f.loading=id?'eager':'lazy';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=src;box.append(f)};
 const mount=(box,o)=>{boxes.set(box,o);paint(box,o)};
-const yt=(id,title,auto)=>({title,src:`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1${auto?'&autoplay=1':''}`,allow:'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write'});
+const yt=(id,title)=>({id,title,src:`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`,allow:'autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write'});
 const sp=(id,title)=>({title,src:`https://open.spotify.com/embed/track/${id}?utm_source=generator`,allow:'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'});
 const sc=(n,title)=>({title,src:`https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/${n}&color=%231d5f90&visual=false&show_artwork=false&show_user=false&sharing=false&buying=false&download=false`,allow:'autoplay; encrypted-media'});
-/* One player at a time: starting one resets the player used before it. */
+/* One player at a time: starting one puts the player used before it back to rest. */
 let used=null;
-addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f?.tagName!=='IFRAME'||f===used)return;if(used?.isConnected){const b=used.parentElement;paint(b,{...boxes.get(b),src:boxes.get(b).src.replace('&autoplay=1','')})}used=f},0));
+const rest=()=>{if(used?.isConnected){const b=used.parentElement;paint(b,boxes.get(b))}used=null};
+const play=box=>{if(used?.parentElement!==box)rest();paint(box,boxes.get(box),true);used=box.firstElementChild};
+addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f?.tagName!=='IFRAME'||f===used)return;rest();used=f},0));
 
 /* Motion */
 const ease='cubic-bezier(.22,1,.36,1)', make=(tag,name)=>{const e=document.createElement(tag);e.className=name;e.setAttribute('aria-hidden','true');return e};
@@ -585,14 +602,14 @@ const show=(a,auto)=>{const box=$('info'),screen=$('screen');
     const g=box.cloneNode(true);g.removeAttribute('id');g.removeAttribute('aria-live');g.setAttribute('aria-hidden','true');g.classList.add('ghost');
     Object.assign(g.style,{left:box.offsetLeft+'px',top:box.offsetTop+'px',width:box.offsetWidth+'px',height:box.offsetHeight+'px'});box.parentElement.append(g);
     g.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-8px)'}],{duration:180,easing:'ease-out',fill:'forwards'}).onfinish=()=>g.remove()}
-  mount(screen,yt(a.id,a.t,auto));box.innerHTML=panel(a);
+  mount(screen,yt(a.id,a.t));if(auto)play(screen);box.innerHTML=panel(a);
   if(auto&&!still){[...box.children].forEach((e,i)=>e.animate([{opacity:0,transform:'translateX(8px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(i,2)*40,easing:ease,fill:'backwards'}));
     screen.firstElementChild?.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'})}};
 /* Room for the longest description, so the page never jumps between ads */
 {const box=$('info');let wide=0;const hold=()=>{if(box.offsetWidth===wide)return;wide=box.offsetWidth;const t=box.cloneNode();t.removeAttribute('id');t.style.cssText=`position:absolute;visibility:hidden;min-height:0;width:${wide}px`;box.parentElement.append(t);let m=0;ads.forEach(a=>{t.innerHTML=panel(a);m=Math.max(m,t.offsetHeight)});t.remove();box.style.minHeight=m+'px'};
 const holdRo=new ResizeObserver(hold);holdRo.observe(box);document.fonts?.ready.then(()=>{wide=0;hold()})}
-$('shelf').innerHTML=ads.map((a,i)=>`<button type="button" aria-pressed="${!i}"><span class="th">${a.brand}<img src="https://i.ytimg.com/vi/${a.id}/mqdefault.jpg" alt="" loading="lazy"><span class="play"><span class="lv"><i></i><i></i><i></i><i></i></span></span></span><b>${a.t}</b><span class="tags">${a.tags.slice(0,2).map(t=>`<span>${t}</span>`).join('')}</span></button>`).join('');
-$('shelf').querySelectorAll('img').forEach(m=>{const gone=()=>m.remove();m.addEventListener('error',gone);if(m.complete&&!m.naturalWidth&&m.currentSrc)gone()});
+$('shelf').innerHTML=ads.map((a,i)=>`<button type="button" aria-pressed="${!i}"><span class="th">${a.brand}<span class="play"><span class="lv"><i></i><i></i><i></i><i></i></span></span></span><b>${a.t}</b><span class="tags">${a.tags.slice(0,2).map(t=>`<span>${t}</span>`).join('')}</span></button>`).join('');
+$('shelf').querySelectorAll('.th').forEach((t,i)=>t.firstChild.after(thumb(ads[i].id)));
 show(ads[0]);
 /* One frame that slides to the chosen ad */
 const frame=document.createElement('i');frame.className='frame';$('shelf').append(frame);
