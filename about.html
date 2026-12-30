@@ -12,12 +12,13 @@
 <meta name="theme-color" content="#0b1a30">
 <script>
 /* Colour mode: dark by default, or the visitor's saved choice */
-{let m;try{m=localStorage.getItem('sf-mode')}catch{}document.documentElement.dataset.mode=m==='light'?'light':'dark'}
+{let m;try{m=localStorage.getItem('sf-mode')}catch{}document.documentElement.dataset.mode=m==='light'?'light':'dark';
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('mo')}
 </script>
 <link rel="stylesheet" href="CSS/Style.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
+<header class="top"><i class="playhead" aria-hidden="true"></i><div class="wrap">
   <a class="brand" href="index.html"><img src="Images/logo.webp" alt="" width="48" height="48"><span>Sounds Fun<br>Audio Company</span></a>
   <nav id="nav" aria-label="Main">
     <a href="index.html#mixing">Mixing &amp; Mastering</a><a href="index.html#ads">Ad Mixing</a><a href="index.html#flute">Composition &amp; Flute</a><a href="about.html" aria-current="page">About</a><a href="index.html#contact">Contact</a>
