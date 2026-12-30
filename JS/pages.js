@@ -1,4 +1,4 @@
-/* Shared by about.html and thank-you.html: menu, light and dark mode, moving sea */
+/* Shared by about.html and thank-you.html: menu, motion, light and dark mode, moving sea */
 {
 const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rnd=s=>{const v=Math.sin(s*127.1)*43758.5453;return v-Math.floor(v)};
@@ -21,14 +21,30 @@ const draw=t=>{cx.clearRect(0,0,W,H);const dk=night();let n=0;
       cx.roundRect(x,y,6,H-y+6,3)}
     cx.fill()}
   cx.fillStyle=dk?'#0b1a30':'#0d2b45';cx.fillRect(0,H-5,W,5)};
-const loop=t=>{if(!run)return;draw(t);requestAnimationFrame(loop)};
-const seaRo=new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw(performance.now())});seaRo.observe(cv);
+let clk=0,last=0;
+const loop=t=>{if(!run)return;const phone=W<700;if(t-last>=(phone?32:0)){clk+=Math.min(t-last,60)*(phone?.55:.85);last=t;draw(clk)}requestAnimationFrame(loop)};
+const seaRo=new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw(clk)});seaRo.observe(cv);
 if(!still){const seaIo=new IntersectionObserver(([e])=>{const on=e.isIntersecting;if(on&&!run){run=1;requestAnimationFrame(loop)}else if(!on)run=0});seaIo.observe(cv)}
+
+/* Motion */
+const ease='cubic-bezier(.22,1,.36,1)';
+document.addEventListener('touchstart',()=>{},{passive:true}); /* lets iPhones show the pressed state */
+if(!still&&'IntersectionObserver' in window){
+  const items=[...document.querySelectorAll('.mixtop>*,.get>div,.work>div,.how>h3,.how li,.how .acts,.adhead,.window,.adlist>div,#ads .wrap>.acts,.ftop>*,.row,.fl,#fb-flute,#flute .wrap>.acts,.why>*,.con>div,#form,.saying blockquote,.points h2,.points li,.points .acts')].filter(e=>e.getBoundingClientRect().top>innerHeight*.92);
+  items.forEach(e=>e.classList.add('pre'));
+  /* The huge top margin counts everything above the screen as seen, so nothing hides or replays on the way back up */
+  const seen=new IntersectionObserver(es=>{const now=es.filter(e=>e.isIntersecting);let i=0;
+    now.forEach(({target:e,boundingClientRect:q})=>{seen.unobserve(e);e.classList.remove('pre');
+      if(q.bottom>0)e.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:650,delay:Math.min(i++,5)*70,easing:ease,fill:'backwards'})})},{rootMargin:'100000px 0px -7% 0px'});
+  items.forEach(e=>seen.observe(e));
+  addEventListener('beforeprint',()=>items.forEach(e=>e.classList.remove('pre')));
+  const near=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('go',e.isIntersecting)));
+  document.querySelectorAll('.edge').forEach(e=>near.observe(e))}
 
 /* Light and dark mode */
 const root=document.documentElement, modeBtn=$('mode');
 const label=()=>{modeBtn.setAttribute('aria-label',night()?'Switch to light mode':'Switch to dark mode');modeBtn.title=modeBtn.getAttribute('aria-label');document.querySelector('meta[name=theme-color]').content=night()?'#0b1a30':'#fcf5e8'};
-const setMode=m=>{const go=()=>{root.dataset.mode=m;label();draw(performance.now())};if(document.startViewTransition&&!still)document.startViewTransition(go);else go()};
+const setMode=m=>{const go=()=>{root.dataset.mode=m;label();draw(clk)};if(document.startViewTransition&&!still)document.startViewTransition(go);else{if(!still){root.classList.add('fade');setTimeout(()=>root.classList.remove('fade'),400)}go()}};
 modeBtn.onclick=()=>{const m=night()?'light':'dark';try{localStorage.setItem('sf-mode',m)}catch{}setMode(m)};
 label();
 
